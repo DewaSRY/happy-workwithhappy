@@ -40,6 +40,9 @@ export const bookingLinks: Record<Exclude<Intent, 'vault'>, string> = {
  */
 export const vaultCheckoutUrl = ''
 
+/** Dials Happy directly. */
+export const phoneLink = `tel:+${WHATSAPP_NUMBER}`
+
 export function whatsappLink(text: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }

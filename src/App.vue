@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import SiteHeader from './components/layout/SiteHeader.vue'
 import SiteFooter from './components/layout/SiteFooter.vue'
+import PriceDialog from './components/sections/PriceDialog.vue'
 import { useI18n } from './i18n'
 import { headFor } from './seo'
 
@@ -42,4 +43,5 @@ useHead(() => ({
     <NuxtPage />
   </main>
   <SiteFooter />
+  <PriceDialog />
 </template>

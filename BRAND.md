@@ -57,6 +57,8 @@ Avoid:
 | 03 | Bahasa Indonesia Tutoring | Weekday from $10/h · Weekend from $20/h · paid 3 days in advance | Book a Trial Language Session |
 | — | B2B Outreach Template Vault | $29 launch (reference $49) | Download Instant Bundle |
 
+**Showing prices:** never print an amount on a page, in page copy or in a meta description. Visitors ask for it with a button ("Show me the price", or "See how pricing works" for quoted work), and the answer leads to a conversation with Happy. Never animate an invented amount for quoted work.
+
 Upsells: Trial Pack → monthly retainer · B2B → Template Vault · Tutoring → Corporate Expat Onboarding Bundle · Vault → complimentary 15-minute review.
 
 ## CTA by intent

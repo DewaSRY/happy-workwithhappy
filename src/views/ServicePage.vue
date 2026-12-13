@@ -2,12 +2,14 @@
 // One template for all three service pillars. Content comes from i18n `services[key]`.
 import { computed } from 'vue'
 import { articlesFor } from '../data/articles'
+import { planNote } from '../composables/usePriceReveal'
 import { routes, serviceImage, serviceIntent, type ServiceKey } from '../data/site'
 import { vReveal } from '../directives/reveal'
 import { useI18n } from '../i18n'
 import AppIcon from '../components/ui/AppIcon.vue'
 import ArticleCard from '../components/ui/ArticleCard.vue'
 import CtaButton from '../components/ui/CtaButton.vue'
+import PriceButton from '../components/ui/PriceButton.vue'
 import FaqList from '../components/ui/FaqList.vue'
 import SectionHeading from '../components/ui/SectionHeading.vue'
 import CtaBand from '../components/sections/CtaBand.vue'
@@ -79,11 +81,10 @@ const related = computed(() => articlesFor(props.service).slice(0, 3))
       <SectionHeading id="pricing-title" :eyebrow="t.common.pricing" :title="s.pricing.title" :lede="s.pricing.note" />
       <div class="plans" :class="`plans--${s.pricing.plans.length}`">
         <article v-for="(plan, i) in s.pricing.plans" :key="plan.name" v-reveal="i * 80" class="plan" :class="{ featured: plan.featured }">
-          <h3 class="label plan-name">{{ plan.name }}</h3>
-          <p class="plan-price">{{ plan.price }}</p>
-          <p class="plan-unit">{{ plan.unit }}</p>
+          <h3 class="h3">{{ plan.name }}</h3>
+          <p class="plan-unit">{{ planNote(plan) }}</p>
           <p class="plan-detail">{{ plan.detail }}</p>
-          <CtaButton :intent="intent" size="sm" :variant="plan.featured ? 'light' : 'secondary'" block />
+          <PriceButton :offer="service" :plan="i" size="sm" :variant="plan.featured ? 'light' : 'secondary'" block />
         </article>
       </div>
       <ul class="terms">
@@ -142,12 +143,10 @@ const related = computed(() => articlesFor(props.service).slice(0, 3))
 .plans { display: grid; gap: 1.25rem; margin-top: var(--space-5); }
 .plans--3 { grid-template-columns: repeat(3, 1fr); }
 .plans--2 { grid-template-columns: repeat(2, minmax(0, 24rem)); }
-.plan { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 0.5rem; padding: 2rem; background: var(--white); border: 1px solid var(--line); }
+.plan { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.5rem; padding: 2rem; background: var(--white); border: 1px solid var(--line); }
 .plan.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.plan-name { color: var(--mocha); font-family: var(--font-sans); }
-.featured .plan-name { color: var(--latte); }
-.plan-price { font-family: var(--font-display); font-size: 2.6rem; line-height: 1.1; margin-top: 0.5rem; }
 .plan-unit { font-size: var(--fs-small); color: var(--text-muted); }
+.plan-unit::first-letter { text-transform: uppercase; }
 .featured .plan-unit, .featured .plan-detail { color: var(--text-on-dark-muted); }
 .plan-detail { margin: 1rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--text-muted); }
 .featured .plan-detail { border-color: var(--line-on-dark); }

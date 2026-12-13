@@ -12,6 +12,8 @@ const props = withDefaults(
     intent?: Intent
     to?: string
     label?: string
+    /** Package name to mention in the prefilled message. */
+    plan?: string
     variant?: 'primary' | 'secondary' | 'light' | 'outline-light'
     size?: 'md' | 'sm'
     icon?: string | false
@@ -21,7 +23,7 @@ const props = withDefaults(
 )
 
 const { resolve } = useCta()
-const target = computed(() => (props.intent ? resolve(props.intent, props.label) : null))
+const target = computed(() => (props.intent ? resolve(props.intent, props.label, props.plan) : null))
 const classes = computed(() => [
   'btn',
   `btn--${props.variant}`,

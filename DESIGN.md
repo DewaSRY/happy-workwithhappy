@@ -120,6 +120,7 @@ Preserve header behaviors when changing navigation:
 | `SectionHeading` | Shared eyebrow, heading, lede and optional slotted content. Defaults to `h2`; choose the semantic level explicitly when hierarchy requires it. |
 | `CtaBand` | Final conversion moment on a standard page. Keep one intent and one concise supporting message. |
 | `ServicePillar` | Repeated service introduction with consistent hierarchy. |
+| `PriceDialog` | The price reveal. Mounted once in `App.vue`; never mount it in a page. |
 | `MorningTimeline` | The operational/day-in-the-life narrative. Use only when that evidence supports the page. |
 
 ### UI
@@ -127,6 +128,8 @@ Preserve header behaviors when changing navigation:
 | Component | Use |
 |---|---|
 | `CtaButton` | Every primary commercial action. |
+| `PriceButton` | Opens `PriceDialog` for an offer. The only way a page refers to a price. |
+| `RollingFigure` | The rolling digits inside `PriceDialog`. |
 | `FaqList` | Accessible question/answer disclosures. |
 | `ArticleCard` | Insight listing card with consistent title, category and metadata treatment. |
 | `AppIcon` | Approved bundled Lucide icons. Add icons through `npm run icons`. |
@@ -169,7 +172,8 @@ Use the existing `.photo` helper for consistent crop, background and restrained 
 - Use `v-reveal` for section entrance motion. Apply it to meaningful groups, not every child.
 - Entrance duration is 0.9s with `--ease`; route transitions are 0.25s.
 - Interactive movement is limited to underline transitions, a small CTA-arrow nudge, 0.98 press scale and restrained image zoom.
-- Do not add looping, parallax or attention-seeking animation.
+- The price reveal is the one exception to quiet motion: the figure rolls in on a dark stage for about two seconds, then steps back for Happy's portrait and the call button. It only plays when asked for, any click skips it, and it must always end with the call button as the strongest element.
+- Do not add any other looping, parallax or attention-seeking animation.
 - All motion must become effectively instantaneous under `prefers-reduced-motion`.
 
 ## Accessibility baseline

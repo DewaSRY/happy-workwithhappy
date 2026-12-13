@@ -6,6 +6,7 @@ import { useI18n } from '../i18n'
 import AppIcon from '../components/ui/AppIcon.vue'
 import ArticleCard from '../components/ui/ArticleCard.vue'
 import CtaButton from '../components/ui/CtaButton.vue'
+import PriceButton from '../components/ui/PriceButton.vue'
 import SectionHeading from '../components/ui/SectionHeading.vue'
 import TimeZones from '../components/ui/TimeZones.vue'
 import VaultVisual from '../components/ui/VaultVisual.vue'
@@ -143,13 +144,9 @@ const featured = [articles[0], articles[2], articles[3]].filter((article): artic
           </li>
         </ul>
         <div v-reveal="180" class="vault-buy">
-          <p class="vault-price">
-            <span class="price-now">{{ t.vault.price }}</span>
-            <s class="price-ref" :aria-label="`${t.vault.referenceLabel} ${t.vault.reference}`">{{ t.vault.reference }}</s>
-            <span class="label muted">{{ t.vault.priceLabel }}</span>
-          </p>
           <div class="vault-actions">
             <CtaButton intent="vault" />
+            <PriceButton offer="vault" />
             <NuxtLink :to="routes.vault" class="link-arrow">{{ t.home.vault.link }} <AppIcon name="arrow-right" /></NuxtLink>
           </div>
         </div>
@@ -254,9 +251,6 @@ const featured = [articles[0], articles[2], articles[3]].filter((article): artic
 .vault-items li { display: flex; align-items: baseline; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line-strong); }
 .vault-items .num { font-size: 1.6rem; min-width: 1.5rem; }
 .vault-buy { display: grid; gap: 1.25rem; }
-.vault-price { display: flex; align-items: baseline; gap: 0.9rem; }
-.price-now { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; }
-.price-ref { color: var(--text-muted); font-size: 1.1rem; }
 .vault-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 
 /* Insights */

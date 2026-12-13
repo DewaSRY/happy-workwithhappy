@@ -28,7 +28,6 @@ const va: Service = {
     { title: 'Kunjungan & perjalanan eksekutif', text: 'Tiket, hotel, sopir, tempat rapat, dan rencana harian selama Anda di Indonesia.' },
   ],
   cardScope: ['Pengelolaan email & kalender', 'Koordinasi vendor Jakarta', 'Perencanaan kunjungan eksekutif'],
-  fromLabel: 'Mulai $300 · Paket Uji Coba',
   pricing: {
     title: 'Paket yang jelas. Tanpa ikatan.',
     note: 'Mulai dengan Paket Uji Coba. Jika cocok, lanjutkan ke retainer bulanan dengan asisten yang sama.',
@@ -37,7 +36,7 @@ const va: Service = {
       { name: 'Starter', price: '$550', unit: 'per bulan · 20 jam', detail: 'Dukungan mingguan untuk email, kalender, dan tugas lokal.', featured: true },
       { name: 'Growth', price: '$1.050', unit: 'per bulan · 40 jam', detail: 'Dukungan harian untuk eksekutif sibuk, proyek, dan kunjungan.' },
     ],
-    terms: ['Harga dalam USD', 'Paket bulanan dapat diubah atau dihentikan dengan pemberitahuan', 'NDA tersedia atas permintaan'],
+    terms: ['Paket bulanan dapat diubah atau dihentikan dengan pemberitahuan', 'NDA tersedia atas permintaan'],
   },
   upsell: {
     eyebrow: 'Setelah Paket Uji Coba',
@@ -54,7 +53,7 @@ const va: Service = {
   seo: {
     title: 'Asisten Virtual Eksekutif di Jakarta',
     description:
-      'Asisten virtual eksekutif di Jakarta untuk pendiri dan CEO asing: email, kalender, riset, koordinasi vendor, dan perjalanan eksekutif. Paket Uji Coba mulai $300.',
+      'Asisten virtual eksekutif di Jakarta untuk pendiri dan CEO asing: email, kalender, riset, koordinasi vendor, dan perjalanan eksekutif.',
   },
 }
 
@@ -83,20 +82,19 @@ const b2b: Service = {
     { title: 'Validasi masuk pasar', text: 'Masukan jujur dari pasar tentang penawaran, harga, dan kecocokan Anda.' },
   ],
   cardScope: ['Pemetaan pemangku kepentingan', 'Outreach & tindak lanjut dua bahasa', 'Pengaturan rapat'],
-  fromLabel: 'Sprint Validasi 72 Jam',
   pricing: {
     title: 'Mulai dengan sprint. Berkembang dengan retainer.',
     note: 'Setiap pasar berbeda, jadi harga disepakati setelah panggilan singkat tentang penawaran dan tujuan Anda. Anda menerima ruang lingkup tertulis dan biaya tetap sebelum pekerjaan dimulai.',
     plans: [
-      { name: 'Sprint Validasi 72 Jam', price: 'Biaya tetap', unit: 'ditawarkan setelah panggilan', detail: 'Tinjauan awal yang fokus: peta pemangku kepentingan, contoh outreach, dan sinyal pasar awal dalam tiga hari kerja.', featured: true },
+      { name: 'Sprint Validasi 72 Jam', price: 'Biaya tetap', figure: '72 jam', unit: 'ditawarkan setelah panggilan', detail: 'Tinjauan awal yang fokus: peta pemangku kepentingan, contoh outreach, dan sinyal pasar awal dalam tiga hari kerja.', featured: true },
       { name: 'Retainer Bulanan', price: 'Khusus', unit: 'disesuaikan dengan target Anda', detail: 'Outreach, tindak lanjut, dan pengaturan rapat berkelanjutan, dilaporkan setiap minggu.' },
     ],
-    terms: ['Harga dalam USD', 'Ruang lingkup tertulis sebelum mulai', 'Laporan kemajuan mingguan'],
+    terms: ['Penawaran dalam USD', 'Ruang lingkup tertulis sebelum mulai', 'Laporan kemajuan mingguan'],
   },
   upsell: {
     eyebrow: 'Ingin menjalankan outreach sendiri?',
     title: 'Gunakan B2B Outreach Template Vault.',
-    text: 'Struktur yang sama di balik outreach kami — playbook yang dapat diedit dan pelacak pipeline — siap untuk tim Anda seharga $29.',
+    text: 'Struktur yang sama di balik outreach kami — playbook yang dapat diedit dan pelacak pipeline — siap untuk tim Anda.',
     link: 'Lihat Template Vault',
   },
   faq: [
@@ -136,7 +134,6 @@ const bahasa: Service = {
     { title: 'Pelatihan etika kerja', text: 'Hierarki, sapaan, dan negosiasi yang sopan — budaya di balik bahasa.' },
   ],
   cardScope: ['Sesi online privat', 'Bahasa bisnis & negosiasi', 'Pelatihan etika kerja'],
-  fromLabel: 'Mulai $10 / jam',
   pricing: {
     title: 'Harga per jam yang sederhana.',
     note: 'Pesan sesi uji coba terlebih dahulu. Kita sepakati rencana dan jadwal yang sesuai dengan tujuan Anda.',
@@ -144,7 +141,7 @@ const bahasa: Service = {
       { name: 'Sesi hari kerja', price: 'Mulai $10', unit: 'per jam', detail: 'Senin sampai Jumat, online.', featured: true },
       { name: 'Sesi akhir pekan', price: 'Mulai $20', unit: 'per jam', detail: 'Sabtu dan Minggu, online.' },
     ],
-    terms: ['Harga dalam USD', 'Pembayaran paling lambat tiga hari sebelum sesi', 'Harga grup korporat atas permintaan'],
+    terms: ['Pembayaran paling lambat tiga hari sebelum sesi', 'Harga grup korporat atas permintaan'],
   },
   upsell: {
     eyebrow: 'Untuk perusahaan yang merelokasi staf',
@@ -160,7 +157,7 @@ const bahasa: Service = {
   seo: {
     title: 'Les Bahasa Indonesia untuk Bisnis',
     description:
-      'Les Bahasa Indonesia online untuk direktur ekspatriat dan pelaku perjalanan bisnis: rapat, negosiasi, dan etika kerja. Mulai $10 per jam.',
+      'Les Bahasa Indonesia online untuk direktur ekspatriat dan pelaku perjalanan bisnis: rapat, negosiasi, dan etika kerja.',
   },
 }
 
@@ -202,12 +199,28 @@ export const id: Messages = {
     final: 'Jadwalkan Panggilan Anda',
   },
 
+  price: {
+    show: 'Lihat harganya',
+    showQuoted: 'Lihat cara kami menentukan harga',
+    choose: 'Pilih paket',
+    currency: 'Harga dalam dolar AS',
+    orCall: 'Atau telepon Happy di',
+    close: 'Tutup harga',
+    invite: {
+      va: { title: 'Bicara dulu dengan Happy sebelum memutuskan.', text: 'Panggilan 15 menit cukup untuk melihat apakah paket ini cocok dengan pekerjaan Anda, atau paket lain lebih sesuai.' },
+      b2b: { title: 'Penawaran dimulai dari panggilan singkat.', text: 'Ceritakan penawaran dan tujuan Anda kepada Happy. Anda menerima ruang lingkup tertulis dan biaya tetap sebelum pekerjaan dimulai.' },
+      bahasa: { title: 'Kenalan dengan Happy di sesi uji coba.', text: 'Rasakan dulu suasana belajarnya, lalu sepakati rencana dan jadwal yang sesuai dengan tujuan Anda.' },
+      vault: { title: 'Tanya Happy sebelum membeli.', text: 'Belum yakin Vault cocok untuk tim Anda? Kirim pesan atau telepon, dan bicarakan dulu.' },
+    },
+  },
+
   messages: {
     discovery: 'Halo Happy, saya ingin menjadwalkan panggilan 15 menit tentang dukungan eksekutif di Jakarta.',
     marketEntry: 'Halo Happy, saya ingin menjadwalkan panggilan tentang masuk ke pasar Indonesia.',
     language: 'Halo Happy, saya ingin memesan sesi uji coba Bahasa Indonesia.',
     vault: 'Halo Happy, saya ingin membeli B2B Outreach Template Vault ($29).',
     contact: 'Halo Happy, saya ingin berdiskusi tentang kerja sama.',
+    plan: 'Saya sedang melihat: {plan}.',
   },
 
   nav: {
@@ -391,7 +404,7 @@ export const id: Messages = {
     seo: {
       title: 'B2B Outreach Template Vault — Playbook & Pelacak Pipeline',
       description:
-        'Sistem outreach B2B yang dapat diedit: playbook Word tujuh modul, empat aset visual animasi, dan pelacak pipeline Excel empat tab. Harga peluncuran $29.',
+        'Sistem outreach B2B yang dapat diedit: playbook Word tujuh modul, empat aset visual animasi, dan pelacak pipeline Excel empat tab.',
     },
   },
 
@@ -467,7 +480,7 @@ export const id: Messages = {
       { intent: 'discovery', title: 'Dukungan eksekutif', text: 'Email, kalender, vendor, dan kunjungan di Jakarta.' },
       { intent: 'marketEntry', title: 'Masuk ke Indonesia', text: 'Pemetaan, outreach, dan rapat.' },
       { intent: 'language', title: 'Belajar bahasa Indonesia', text: 'Les bahasa bisnis dan etika.' },
-      { intent: 'vault', title: 'Sumber daya outreach', text: 'B2B Outreach Template Vault, $29.' },
+      { intent: 'vault', title: 'Sumber daya outreach', text: 'B2B Outreach Template Vault.' },
       { intent: 'contact', title: 'Kemitraan', text: 'Kolaborasi, rujukan, dan ide lainnya.' },
     ],
     direct: 'Kontak langsung',

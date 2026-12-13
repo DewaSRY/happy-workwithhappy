@@ -5,6 +5,7 @@ import { vReveal } from '../directives/reveal'
 import { useI18n } from '../i18n'
 import AppIcon from '../components/ui/AppIcon.vue'
 import CtaButton from '../components/ui/CtaButton.vue'
+import PriceButton from '../components/ui/PriceButton.vue'
 import FaqList from '../components/ui/FaqList.vue'
 import SectionHeading from '../components/ui/SectionHeading.vue'
 import VaultVisual from '../components/ui/VaultVisual.vue'
@@ -65,17 +66,13 @@ const { hasCheckout } = useCta()
       </div>
 
       <aside class="buy" aria-label="Purchase">
-        <p class="label buy-label">{{ t.vault.priceLabel }}</p>
-        <p class="buy-price">
-          <span>{{ t.vault.price }}</span>
-          <s :aria-label="`${t.vault.referenceLabel} ${t.vault.reference}`">{{ t.vault.reference }}</s>
-        </p>
-        <p class="buy-note">{{ t.vault.priceNote }}</p>
+        <p class="buy-title">{{ t.nav.vault }}</p>
         <CtaButton intent="vault" variant="light" block />
+        <PriceButton offer="vault" variant="outline-light" block />
         <p v-if="!hasCheckout" class="buy-note">{{ t.vault.manualNote }}</p>
         <hr />
         <p class="label buy-label">{{ t.vault.upsell.eyebrow }}</p>
-        <p class="buy-upsell-title">{{ t.vault.upsell.title }}</p>
+        <p class="buy-title">{{ t.vault.upsell.title }}</p>
         <p class="buy-note">{{ t.vault.upsell.text }}</p>
       </aside>
     </div>
@@ -119,12 +116,9 @@ const { hasCheckout } = useCta()
 
 .buy { position: sticky; top: calc(var(--header-h) + 2rem); display: grid; gap: 0.9rem; padding: 2rem; background: var(--ink); color: var(--paper); }
 .buy-label { color: var(--latte); }
-.buy-price { display: flex; align-items: baseline; gap: 0.75rem; }
-.buy-price span { font-family: var(--font-display); font-size: 3.5rem; line-height: 1; }
-.buy-price s { color: var(--text-on-dark-muted); font-size: 1.2rem; }
 .buy-note { font-size: var(--fs-small); color: var(--text-on-dark-muted); }
 .buy hr { border: 0; border-top: 1px solid var(--line-on-dark); margin: 0.75rem 0; }
-.buy-upsell-title { font-family: var(--font-display); font-size: 1.35rem; }
+.buy-title { font-family: var(--font-display); font-size: 1.35rem; }
 
 .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--space-6); }
 @media (max-width: 60rem) {

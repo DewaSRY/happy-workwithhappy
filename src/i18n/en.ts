@@ -2,7 +2,8 @@
 // Indonesian lives in ./id.ts and must match this shape.
 // Rule: no invented testimonials, client names, logos, credentials or results.
 
-type Plan = { name: string; price: string; unit: string; detail: string; featured?: boolean }
+/** `figure` is what the price dialog animates when there is no public price to show. */
+export type Plan = { name: string; price: string; unit: string; detail: string; figure?: string; featured?: boolean }
 type Service = {
   nav: string
   number: string
@@ -15,7 +16,6 @@ type Service = {
   outcome: string
   scope: { title: string; text: string }[]
   cardScope: string[]
-  fromLabel: string
   pricing: { title: string; note: string; plans: Plan[]; terms: string[] }
   upsell: { eyebrow: string; title: string; text: string; link?: string }
   faq: { q: string; a: string }[]
@@ -48,7 +48,6 @@ const va: Service = {
     { title: 'Executive visit & travel', text: 'Flights, hotels, drivers, meeting venues and a day-by-day plan for your time in Indonesia.' },
   ],
   cardScope: ['Inbox & calendar management', 'Jakarta vendor coordination', 'Executive visit & travel planning'],
-  fromLabel: 'From $300 · Trial Pack',
   pricing: {
     title: 'Clear packages. No lock-in.',
     note: 'Start with the Trial Pack. If it works for you, move to a monthly retainer and keep the same assistant.',
@@ -57,7 +56,7 @@ const va: Service = {
       { name: 'Starter', price: '$550', unit: 'per month · 20 hours', detail: 'Steady weekly support for inbox, calendar and local tasks.', featured: true },
       { name: 'Growth', price: '$1,050', unit: 'per month · 40 hours', detail: 'Daily support for busy executives, projects and visits.' },
     ],
-    terms: ['Prices in USD', 'Monthly plans can be changed or stopped with notice', 'NDA available on request'],
+    terms: ['Monthly plans can be changed or stopped with notice', 'NDA available on request'],
   },
   upsell: {
     eyebrow: 'After the Trial Pack',
@@ -74,7 +73,7 @@ const va: Service = {
   seo: {
     title: 'Executive Virtual Assistant in Jakarta',
     description:
-      'An executive virtual assistant in Jakarta for foreign founders and CEOs: inbox, calendar, research, vendor coordination and executive travel. Trial Pack from $300.',
+      'An executive virtual assistant in Jakarta for foreign founders and CEOs: inbox, calendar, research, vendor coordination and executive travel.',
   },
 }
 
@@ -103,20 +102,19 @@ const b2b: Service = {
     { title: 'Market-entry validation', text: 'Honest feedback from the market on your offer, pricing and fit.' },
   ],
   cardScope: ['Stakeholder mapping', 'Bilingual outreach & follow-up', 'Meeting setup'],
-  fromLabel: '72-Hour Validation Sprint',
   pricing: {
     title: 'Start with a sprint. Scale with a retainer.',
     note: 'Every market is different, so pricing is agreed after a short call about your offer and goals. You receive a written scope and fixed fee before any work starts.',
     plans: [
-      { name: '72-Hour Validation Sprint', price: 'Fixed fee', unit: 'quoted after your call', detail: 'A focused first look: stakeholder map, sample outreach and early market signals in three working days.', featured: true },
+      { name: '72-Hour Validation Sprint', price: 'Fixed fee', figure: '72 hours', unit: 'quoted after your call', detail: 'A focused first look: stakeholder map, sample outreach and early market signals in three working days.', featured: true },
       { name: 'Monthly Retainer', price: 'Custom', unit: 'scoped to your targets', detail: 'Ongoing outreach, follow-up and meeting setup, reported every week.' },
     ],
-    terms: ['Prices in USD', 'Written scope before work starts', 'Weekly progress updates'],
+    terms: ['Quoted in USD', 'Written scope before work starts', 'Weekly progress updates'],
   },
   upsell: {
     eyebrow: 'Prefer to run outreach yourself?',
     title: 'Use the B2B Outreach Template Vault.',
-    text: 'The same structure behind our outreach — an editable playbook and a pipeline tracker — ready for your team for $29.',
+    text: 'The same structure behind our outreach — an editable playbook and a pipeline tracker — ready for your team.',
     link: 'See the Template Vault',
   },
   faq: [
@@ -156,7 +154,6 @@ const bahasa: Service = {
     { title: 'Workplace etiquette coaching', text: 'Hierarchy, forms of address and polite negotiation — the culture behind the language.' },
   ],
   cardScope: ['One-to-one online sessions', 'Business & negotiation language', 'Workplace etiquette coaching'],
-  fromLabel: 'From $10 / hour',
   pricing: {
     title: 'Simple hourly pricing.',
     note: 'Book a trial session first. We will agree on a plan and schedule that fits your goals.',
@@ -164,7 +161,7 @@ const bahasa: Service = {
       { name: 'Weekday session', price: 'From $10', unit: 'per hour', detail: 'Monday to Friday, online.', featured: true },
       { name: 'Weekend session', price: 'From $20', unit: 'per hour', detail: 'Saturday and Sunday, online.' },
     ],
-    terms: ['Prices in USD', 'Payment is due three days before each session', 'Corporate group pricing on request'],
+    terms: ['Payment is due three days before each session', 'Corporate group pricing on request'],
   },
   upsell: {
     eyebrow: 'For companies relocating staff',
@@ -180,7 +177,7 @@ const bahasa: Service = {
   seo: {
     title: 'Bahasa Indonesia Tutoring for Business',
     description:
-      'Online Bahasa Indonesia lessons for expat directors and business travellers: meetings, negotiation and workplace etiquette. From $10 per hour.',
+      'Online Bahasa Indonesia lessons for expat directors and business travellers: meetings, negotiation and workplace etiquette.',
   },
 }
 
@@ -222,6 +219,22 @@ export const en = {
     final: 'Book Your Discovery Call',
   },
 
+  /** Price buttons and the price dialog. The invitation to talk matters more than the figure. */
+  price: {
+    show: 'Show me the price',
+    showQuoted: 'See how pricing works',
+    choose: 'Choose a package',
+    currency: 'Price in US dollars',
+    orCall: 'Or call Happy on',
+    close: 'Close price',
+    invite: {
+      va: { title: 'Talk to Happy before you decide.', text: 'A 15-minute call is enough to see whether this package fits your work, or whether another one does.' },
+      b2b: { title: 'Your quote starts with a short call.', text: 'Tell Happy about your offer and goals. You receive a written scope and a fixed fee before any work starts.' },
+      bahasa: { title: 'Meet Happy in a trial session.', text: 'See how the lessons feel, then agree on a plan and schedule that fits your goals.' },
+      vault: { title: 'Ask Happy before you buy.', text: 'Not sure the Vault suits your team? Send a message or call, and talk it through first.' },
+    },
+  },
+
   /** Prefilled WhatsApp / email messages, one per intent. */
   messages: {
     discovery: "Hi Happy, I'd like to book a 15-minute discovery call about executive support in Jakarta.",
@@ -229,6 +242,8 @@ export const en = {
     language: "Hi Happy, I'd like to book a trial Bahasa Indonesia session.",
     vault: "Hi Happy, I'd like to buy the B2B Outreach Template Vault ($29).",
     contact: "Hi Happy, I'd like to talk about working together.",
+    /** Added when the visitor was looking at a specific package. */
+    plan: "I'm looking at: {plan}.",
   },
 
   nav: {
@@ -412,7 +427,7 @@ export const en = {
     seo: {
       title: 'B2B Outreach Template Vault — Playbook & Pipeline Tracker',
       description:
-        'An editable B2B outreach system: a seven-module Word playbook, four animated visual assets and a four-tab Excel pipeline tracker. Launch price $29.',
+        'An editable B2B outreach system: a seven-module Word playbook, four animated visual assets and a four-tab Excel pipeline tracker.',
     },
   },
 
@@ -488,7 +503,7 @@ export const en = {
       { intent: 'discovery', title: 'Executive support', text: 'Inbox, calendar, vendors and visits in Jakarta.' },
       { intent: 'marketEntry', title: 'Entering Indonesia', text: 'Stakeholder mapping, outreach and meetings.' },
       { intent: 'language', title: 'Learning Indonesian', text: 'Business language and etiquette lessons.' },
-      { intent: 'vault', title: 'Outreach resources', text: 'The B2B Outreach Template Vault, $29.' },
+      { intent: 'vault', title: 'Outreach resources', text: 'The B2B Outreach Template Vault.' },
       { intent: 'contact', title: 'Partnerships', text: 'Collaborations, referrals and other ideas.' },
     ],
     direct: 'Direct contact',

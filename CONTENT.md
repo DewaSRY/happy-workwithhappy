@@ -14,6 +14,8 @@ This guide keeps page copy, translations, calls to action, imagery and metadata 
 | File-based routes and page registration | `src/pages` |
 | Per-route metadata, social tags and JSON-LD                 | `src/seo.ts`                       |
 
+Amounts appear only in the price dialog (`PriceButton`). Quoted plans use `figure` in the plan data to choose what the dialog animates.
+
 Do not duplicate contact details, offer prices, booking URLs or CTA messages in page components. Update the shared source and consume it.
 
 ## Bilingual workflow

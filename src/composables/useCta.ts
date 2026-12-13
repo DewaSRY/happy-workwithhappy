@@ -12,8 +12,10 @@ export type CtaTarget = { href: string; label: string; external: boolean }
 export function useCta() {
   const { t } = useI18n()
 
-  const resolve = (intent: Intent, label?: string): CtaTarget => {
-    const msg = t.value.messages[intent]
+  /** `plan` adds the package the visitor was looking at to the prefilled message. */
+  const resolve = (intent: Intent, label?: string, plan?: string): CtaTarget => {
+    const about = plan ? ` ${t.value.messages.plan.replace('{plan}', plan)}` : ''
+    const msg = t.value.messages[intent] + about
     if (intent === 'vault') {
       return vaultCheckoutUrl
         ? { href: vaultCheckoutUrl, label: label ?? t.value.cta.vault, external: true }

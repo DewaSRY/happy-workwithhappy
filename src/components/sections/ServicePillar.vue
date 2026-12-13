@@ -1,11 +1,12 @@
 <script setup lang="ts">
-// One service pillar as an editorial row: problem → outcome → scope → price → CTA.
+// One service pillar as an editorial row: problem → outcome → scope → CTA. The price is one click away.
 import { computed } from 'vue'
 import { routes, serviceIntent, type ServiceKey } from '../../data/site'
 import { vReveal } from '../../directives/reveal'
 import { useI18n } from '../../i18n'
 import AppIcon from '../ui/AppIcon.vue'
 import CtaButton from '../ui/CtaButton.vue'
+import PriceButton from '../ui/PriceButton.vue'
 
 const props = defineProps<{ service: ServiceKey; headingLevel?: 'h2' | 'h3' }>()
 const { t } = useI18n()
@@ -41,11 +42,11 @@ const s = computed(() => t.value.services[props.service])
     </div>
 
     <div class="pillar-foot">
-      <p class="price">{{ s.fromLabel }}</p>
       <div class="foot-actions">
         <CtaButton :intent="serviceIntent[service]" size="sm" />
-        <NuxtLink :to="routes[service]" class="link-arrow">{{ t.common.learnMore }} <AppIcon name="arrow-right" /></NuxtLink>
+        <PriceButton :offer="service" size="sm" />
       </div>
+      <NuxtLink :to="routes[service]" class="link-arrow">{{ t.common.learnMore }} <AppIcon name="arrow-right" /></NuxtLink>
     </div>
   </article>
 </template>
@@ -81,8 +82,7 @@ const s = computed(() => t.value.services[props.service])
   padding-top: var(--space-3);
   border-top: 1px solid var(--line);
 }
-.price { font-family: var(--font-display); font-size: 1.35rem; }
-.foot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.foot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 @media (max-width: 60rem) {
   .pillar { grid-template-columns: 1fr; grid-template-areas: 'head' 'body' 'foot'; }
 }
