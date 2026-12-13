@@ -4,23 +4,25 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "dev": "nuxt dev",
+    "build": "nuxt typecheck && nuxt build",
+    "preview": "wrangler pages dev dist",
+    "deploy": "wrangler pages deploy dist --project-name=work-withhappy",
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.158",
-    "@nuxt/ui": "^4.13.0",
     "@tailwindcss/vite": "^4.3.5",
+    "motion-v": "^2.14.0",
+    "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.44"
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
+    "@iconify/utils": "^3.1.8",
     "@types/node": "^24.19.2",
-    "@vitejs/plugin-vue": "^6.0.10",
-    "@vue/tsconfig": "^0.9.1",
     "typescript": "~6.0.3",
-    "vite": "^8.3.6",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.3.14",
+    "wrangler": "^4.173.1"
   }
 }

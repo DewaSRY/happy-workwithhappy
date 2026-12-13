@@ -1,0 +1,503 @@
+// Teks Bahasa Indonesia. Bentuknya harus sama dengan ./en.ts.
+import type { Messages } from './en'
+
+type Service = Messages['services']['va']
+
+const va: Service = {
+  nav: 'Asisten Virtual Eksekutif',
+  number: '01',
+  eyebrow: 'Asisten Virtual Eksekutif & Operasional Jakarta',
+  title: 'Kantor eksekutif Anda di Jakarta,',
+  titleAccent: 'tanpa harus membukanya.',
+  summary:
+    'Email, kalender, riset, vendor, dan kunjungan — diurus oleh satu orang tepercaya di Jakarta, yang bekerja saat Eropa masih tidur.',
+  audience: ['Pendiri dan CEO asing', 'Direktur regional', 'Eksekutif yang sering ke Indonesia'],
+  problems: [
+    'Email dan kalender Anda tersebar di tiga zona waktu dan tidak pernah benar-benar beres.',
+    'Vendor di Jakarta sulit dihubungi, lambat mengonfirmasi, atau perlu ditindaklanjuti dalam bahasa Indonesia.',
+    'Setiap kunjungan ke Indonesia berarti berjam-jam perencanaan dan perubahan mendadak.',
+    'Tugas-tugas lokal kecil terus jatuh ke Anda — atau tidak diurus siapa pun.',
+  ],
+  outcome:
+    'Anda memulai hari dengan email yang rapi, jadwal yang sudah dikonfirmasi, dan tugas lokal yang sudah berjalan. Waktu Anda untuk mengambil keputusan, bukan untuk administrasi.',
+  scope: [
+    { title: 'Pengelolaan email & kalender', text: 'Penyortiran harian, balasan email rutin, dan penjadwalan rapat di jam Eropa dan Asia.' },
+    { title: 'Riset pasar', text: 'Pemasok, tempat, mitra, dan pesaing — dibandingkan dalam satu halaman agar Anda cepat memutuskan.' },
+    { title: 'Dokumentasi SOP', text: 'Proses rutin Anda ditulis langkah demi langkah, agar tugas berjalan sama setiap kali.' },
+    { title: 'Koordinasi vendor Jakarta', text: 'Penawaran, pemesanan, tindak lanjut, dan konfirmasi dengan vendor lokal, dalam bahasa Indonesia.' },
+    { title: 'Kunjungan & perjalanan eksekutif', text: 'Tiket, hotel, sopir, tempat rapat, dan rencana harian selama Anda di Indonesia.' },
+  ],
+  cardScope: ['Pengelolaan email & kalender', 'Koordinasi vendor Jakarta', 'Perencanaan kunjungan eksekutif'],
+  fromLabel: 'Mulai $300 · Paket Uji Coba',
+  pricing: {
+    title: 'Paket yang jelas. Tanpa ikatan.',
+    note: 'Mulai dengan Paket Uji Coba. Jika cocok, lanjutkan ke retainer bulanan dengan asisten yang sama.',
+    plans: [
+      { name: 'Paket Uji Coba', price: '$300', unit: '10 jam, satu kali', detail: 'Coba cara kerja kami pada tugas nyata sebelum berkomitmen.' },
+      { name: 'Starter', price: '$550', unit: 'per bulan · 20 jam', detail: 'Dukungan mingguan untuk email, kalender, dan tugas lokal.', featured: true },
+      { name: 'Growth', price: '$1.050', unit: 'per bulan · 40 jam', detail: 'Dukungan harian untuk eksekutif sibuk, proyek, dan kunjungan.' },
+    ],
+    terms: ['Harga dalam USD', 'Paket bulanan dapat diubah atau dihentikan dengan pemberitahuan', 'NDA tersedia atas permintaan'],
+  },
+  upsell: {
+    eyebrow: 'Setelah Paket Uji Coba',
+    title: 'Lanjutkan dengan retainer bulanan.',
+    text: 'Sebagian besar persiapan — mempelajari alat, kontak, dan preferensi Anda — terjadi selama uji coba. Retainer menjaga pengetahuan itu tetap bekerja untuk Anda setiap minggu.',
+  },
+  faq: [
+    { q: 'Bagaimana dengan perbedaan waktu?', a: 'Jakarta (WIB, UTC+7) lima sampai enam jam lebih awal dari Eropa Tengah. Banyak pekerjaan rutin sudah selesai sebelum pagi Anda dimulai, dan tetap ada waktu bersama untuk panggilan di pagi hari Anda.' },
+    { q: 'Alat apa yang digunakan?', a: 'Alat Anda. Gmail, Outlook, Google Workspace, Microsoft 365, Notion, Slack, dan WhatsApp semuanya bisa. Akses dan izin disepakati sebelum mulai.' },
+    { q: 'Bagaimana informasi saya dilindungi?', a: 'Email, file, dan kontak Anda tetap rahasia. NDA dapat ditandatangani sebelum pekerjaan dimulai.' },
+    { q: 'Bagaimana dengan jam yang tidak terpakai?', a: 'Hal ini disepakati di awal. Tujuannya sederhana: Anda membayar dukungan yang benar-benar Anda gunakan.' },
+  ],
+  photoAlt: 'Happy Gultom dengan blazer putih di lobi hotel',
+  seo: {
+    title: 'Asisten Virtual Eksekutif di Jakarta',
+    description:
+      'Asisten virtual eksekutif di Jakarta untuk pendiri dan CEO asing: email, kalender, riset, koordinasi vendor, dan perjalanan eksekutif. Paket Uji Coba mulai $300.',
+  },
+}
+
+const b2b: Service = {
+  nav: 'Penjualan B2B & Masuk Pasar',
+  number: '02',
+  eyebrow: 'Dukungan Penjualan B2B & Masuk Pasar',
+  title: 'Buka pintu yang tepat',
+  titleAccent: 'di Indonesia.',
+  summary:
+    'Pemetaan pemangku kepentingan, outreach dua bahasa, dan pengaturan rapat untuk perusahaan yang menguji atau memasuki pasar Indonesia.',
+  audience: ['Direktur ekspor', 'VP Commercial dan pemimpin penjualan', 'Pemimpin ekspansi internasional', 'Perusahaan teknologi perhotelan'],
+  problems: [
+    'Minat terhadap Indonesia tinggi, tetapi daya tarik lokal lambat.',
+    'Outreach dalam bahasa Inggris hanya dibalas diam yang sopan.',
+    'Anda belum tahu siapa yang benar-benar mengambil keputusan di perusahaan lokal.',
+    'Membangun kepercayaan dengan pihak Indonesia butuh waktu yang tidak Anda miliki di lapangan.',
+  ],
+  outcome:
+    'Anda mendapat gambaran jelas tentang siapa yang penting di pasar Anda, percakapan dalam bahasa dan nada yang tepat, dan rapat nyata di kalender Anda — sebelum merekrut staf lokal.',
+  scope: [
+    { title: 'Pemetaan pemangku kepentingan', text: 'Daftar perusahaan dan pengambil keputusan yang sesuai dengan penawaran Anda, hasil riset.' },
+    { title: 'Outreach dua bahasa', text: 'Pesan pertama ditulis dan dikirim dalam bahasa Inggris atau Indonesia, sesuai nada bisnis lokal.' },
+    { title: 'Tindak lanjut LinkedIn & WhatsApp', text: 'Tindak lanjut yang sabar dan sopan di saluran yang benar-benar dipakai profesional Indonesia.' },
+    { title: 'Pengaturan rapat', text: 'Panggilan dan pertemuan langsung dikonfirmasi, disiapkan, dan dimasukkan ke kalender Anda.' },
+    { title: 'Validasi masuk pasar', text: 'Masukan jujur dari pasar tentang penawaran, harga, dan kecocokan Anda.' },
+  ],
+  cardScope: ['Pemetaan pemangku kepentingan', 'Outreach & tindak lanjut dua bahasa', 'Pengaturan rapat'],
+  fromLabel: 'Sprint Validasi 72 Jam',
+  pricing: {
+    title: 'Mulai dengan sprint. Berkembang dengan retainer.',
+    note: 'Setiap pasar berbeda, jadi harga disepakati setelah panggilan singkat tentang penawaran dan tujuan Anda. Anda menerima ruang lingkup tertulis dan biaya tetap sebelum pekerjaan dimulai.',
+    plans: [
+      { name: 'Sprint Validasi 72 Jam', price: 'Biaya tetap', unit: 'ditawarkan setelah panggilan', detail: 'Tinjauan awal yang fokus: peta pemangku kepentingan, contoh outreach, dan sinyal pasar awal dalam tiga hari kerja.', featured: true },
+      { name: 'Retainer Bulanan', price: 'Khusus', unit: 'disesuaikan dengan target Anda', detail: 'Outreach, tindak lanjut, dan pengaturan rapat berkelanjutan, dilaporkan setiap minggu.' },
+    ],
+    terms: ['Harga dalam USD', 'Ruang lingkup tertulis sebelum mulai', 'Laporan kemajuan mingguan'],
+  },
+  upsell: {
+    eyebrow: 'Ingin menjalankan outreach sendiri?',
+    title: 'Gunakan B2B Outreach Template Vault.',
+    text: 'Struktur yang sama di balik outreach kami — playbook yang dapat diedit dan pelacak pipeline — siap untuk tim Anda seharga $29.',
+    link: 'Lihat Template Vault',
+  },
+  faq: [
+    { q: 'Industri apa yang dilayani?', a: 'Perusahaan B2B yang menjual ke Indonesia, termasuk teknologi perhotelan. Jika pembeli Anda adalah bisnis di Indonesia, panggilan singkat akan segera menunjukkan apakah ada kecocokan.' },
+    { q: 'Apakah rapat atau penjualan dijamin?', a: 'Tidak ada mitra jujur yang bisa menjaminnya. Yang Anda dapatkan adalah target yang cermat, outreach dengan bahasa dan nada yang tepat, tindak lanjut yang konsisten, dan laporan mingguan yang jelas.' },
+    { q: 'Siapa yang berbicara atas nama perusahaan saya?', a: 'Pesan dan cara memperkenalkan perusahaan Anda disepakati sebelum outreach dimulai. Tidak ada yang dikirim atas nama Anda tanpa persetujuan Anda.' },
+  ],
+  photoAlt: 'Potret Happy Gultom dengan tangan bersilang',
+  seo: {
+    title: 'Dukungan Penjualan B2B & Masuk Pasar Indonesia',
+    description:
+      'Pemetaan pemangku kepentingan, outreach dua bahasa Inggris/Indonesia, dan pengaturan rapat untuk perusahaan asing yang memasuki Indonesia. Mulai dengan Sprint Validasi 72 Jam.',
+  },
+}
+
+const bahasa: Service = {
+  nav: 'Les Bahasa Indonesia',
+  number: '03',
+  eyebrow: 'Les Bahasa Indonesia',
+  title: 'Berbicara dengan Indonesia',
+  titleAccent: 'dalam bahasanya sendiri.',
+  summary:
+    'Les Bahasa Indonesia privat dan korporat untuk bisnis: rapat, negosiasi yang sopan, etika, dan kehidupan sehari-hari di Jakarta dan Bali.',
+  audience: ['Country manager ekspatriat', 'Direktur yang pindah ke Indonesia', 'Pelaku perjalanan bisnis rutin'],
+  problems: [
+    'Anda memimpin tim di Indonesia tetapi masih bergantung pada penerjemah.',
+    'Rapat terasa formal sampai seseorang beralih ke bahasa Indonesia.',
+    'Anda tidak yakin cara tidak setuju, bernegosiasi, atau menolak dengan sopan.',
+    'Kehidupan sehari-hari — sopir, restoran, kantor — lebih sulit dari seharusnya.',
+  ],
+  outcome:
+    'Anda berbicara lebih percaya diri dalam rapat dan kehidupan sehari-hari, memahami etika di balik kata-kata, dan membangun kepercayaan lebih cepat dengan rekan dan mitra Indonesia.',
+  scope: [
+    { title: 'Sesi online privat', text: 'Pelajaran yang disusun sesuai peran, rapat, dan tujuan Anda.' },
+    { title: 'Sesi bahasa korporat', text: 'Sesi untuk manajer dan tim yang pindah ke atau bekerja dengan Indonesia.' },
+    { title: 'Jadwal fleksibel', text: 'Waktu yang cocok untuk kalender Eropa dan Asia.' },
+    { title: 'Pelatihan etika kerja', text: 'Hierarki, sapaan, dan negosiasi yang sopan — budaya di balik bahasa.' },
+  ],
+  cardScope: ['Sesi online privat', 'Bahasa bisnis & negosiasi', 'Pelatihan etika kerja'],
+  fromLabel: 'Mulai $10 / jam',
+  pricing: {
+    title: 'Harga per jam yang sederhana.',
+    note: 'Pesan sesi uji coba terlebih dahulu. Kita sepakati rencana dan jadwal yang sesuai dengan tujuan Anda.',
+    plans: [
+      { name: 'Sesi hari kerja', price: 'Mulai $10', unit: 'per jam', detail: 'Senin sampai Jumat, online.', featured: true },
+      { name: 'Sesi akhir pekan', price: 'Mulai $20', unit: 'per jam', detail: 'Sabtu dan Minggu, online.' },
+    ],
+    terms: ['Harga dalam USD', 'Pembayaran paling lambat tiga hari sebelum sesi', 'Harga grup korporat atas permintaan'],
+  },
+  upsell: {
+    eyebrow: 'Untuk perusahaan yang merelokasi staf',
+    title: 'Corporate Expat Onboarding Bundle.',
+    text: 'Sesi bahasa dan pelatihan etika untuk direktur dan manajer yang pindah ke Indonesia, direncanakan untuk bulan-bulan pertama mereka. Minta proposal.',
+  },
+  faq: [
+    { q: 'Saya benar-benar pemula. Apakah tidak apa-apa?', a: 'Tentu. Pelajaran dimulai dari kemampuan Anda saat ini dan fokus pada apa yang paling Anda butuhkan untuk kerja dan kehidupan sehari-hari.' },
+    { q: 'Kapan saya membayar?', a: 'Pembayaran dilakukan tiga hari sebelum setiap sesi, agar jadwal Anda tetap terjamin.' },
+    { q: 'Bisakah perusahaan membayar les untuk tim kami?', a: 'Bisa. Sesi korporat dan Expat Onboarding Bundle dapat ditagihkan ke perusahaan Anda.' },
+  ],
+  photoAlt: 'Happy Gultom duduk dan tersenyum dengan blazer putih',
+  seo: {
+    title: 'Les Bahasa Indonesia untuk Bisnis',
+    description:
+      'Les Bahasa Indonesia online untuk direktur ekspatriat dan pelaku perjalanan bisnis: rapat, negosiasi, dan etika kerja. Mulai $10 per jam.',
+  },
+}
+
+export const id: Messages = {
+  meta: {
+    siteName: 'Work With Happy',
+    homeTitle: 'Work With Happy — Mitra Tepercaya untuk Berbisnis di Indonesia',
+    description:
+      'Asisten virtual eksekutif, dukungan masuk pasar B2B, dan les Bahasa Indonesia dari Jakarta. Membantu profesional internasional menjalankan bisnis di Indonesia dengan percaya diri.',
+  },
+
+  common: {
+    skip: 'Langsung ke konten',
+    learnMore: 'Selengkapnya',
+    readMore: 'Baca',
+    viewAll: 'Lihat semua wawasan',
+    whoFor: 'Untuk siapa',
+    included: 'Yang termasuk',
+    problem: 'Tantangannya',
+    outcome: 'Hasilnya',
+    pricing: 'Harga',
+    faq: 'Pertanyaan',
+    inPreparation: 'Sedang disiapkan',
+    minRead: 'Panduan terencana',
+    home: 'Beranda',
+    services: 'Layanan',
+    resources: 'Sumber daya',
+  },
+
+  cta: {
+    discovery: 'Jadwalkan Panggilan 15 Menit',
+    discoveryShort: 'Jadwalkan Panggilan',
+    marketEntry: 'Jadwalkan Panggilan Masuk Pasar',
+    language: 'Pesan Sesi Bahasa Uji Coba',
+    vault: 'Unduh Bundel Sekarang',
+    vaultManual: 'Minta Bundelnya',
+    contact: 'Hubungi Happy',
+    explore: 'Lihat Layanan Kami',
+    final: 'Jadwalkan Panggilan Anda',
+  },
+
+  messages: {
+    discovery: 'Halo Happy, saya ingin menjadwalkan panggilan 15 menit tentang dukungan eksekutif di Jakarta.',
+    marketEntry: 'Halo Happy, saya ingin menjadwalkan panggilan tentang masuk ke pasar Indonesia.',
+    language: 'Halo Happy, saya ingin memesan sesi uji coba Bahasa Indonesia.',
+    vault: 'Halo Happy, saya ingin membeli B2B Outreach Template Vault ($29).',
+    contact: 'Halo Happy, saya ingin berdiskusi tentang kerja sama.',
+  },
+
+  nav: {
+    homeLabel: 'Work With Happy — beranda',
+    services: 'Layanan',
+    servicesOverview: 'Semua layanan',
+    resources: 'Sumber daya',
+    insights: 'Wawasan',
+    insightsDesc: 'Panduan berbisnis di Indonesia',
+    vault: 'B2B Template Vault',
+    vaultDesc: 'Playbook outreach & pelacak pipeline',
+    about: 'Tentang Happy',
+    contact: 'Kontak',
+    menu: 'Menu',
+    close: 'Tutup menu',
+    language: 'Bahasa',
+    serviceDesc: {
+      va: 'Email, kalender, vendor & kunjungan',
+      b2b: 'Pemetaan & outreach',
+      bahasa: 'Bahasa bisnis & etika',
+    },
+  },
+
+  footer: {
+    tagline: 'Mitra Indonesia tepercaya Anda untuk berbisnis di Indonesia.',
+    bridge: 'Jakarta · Eropa · Asia Tenggara',
+    explore: 'Jelajahi',
+    connect: 'Terhubung',
+    based: 'Berbasis di Jakarta, Indonesia (WIB, UTC+7)',
+    rights: 'Hak cipta dilindungi.',
+  },
+
+  home: {
+    hero: {
+      eyebrow: 'Jakarta · Eropa · Asia Tenggara',
+      title: 'Mitra tepercaya Anda untuk berbisnis',
+      titleAccent: 'di Indonesia.',
+      text: 'Dari operasional eksekutif dan pengembangan bisnis lokal hingga pelatihan bahasa Indonesia, kami membantu profesional internasional menjalankan bisnis di Indonesia dengan percaya diri.',
+      photoAlt: 'Happy Gultom, pendiri Work With Happy, di lobi hotel dengan blazer putih',
+      caption: 'Happy Gultom, Pendiri',
+      clockLabel: 'Bekerja lintas zona waktu',
+    },
+    intro: {
+      eyebrow: 'Mengapa kami ada',
+      statement: 'Indonesia menghargai mereka yang datang',
+      statementAccent: 'dengan persiapan, kesabaran, dan jaringan yang baik.',
+      paragraphs: [
+        'Indonesia adalah salah satu pasar paling menjanjikan di Asia Tenggara. Indonesia juga tempat di mana hubungan, bahasa, dan detail lokal menentukan seberapa cepat sesuatu bergerak.',
+        'Work With Happy adalah jembatan antara Eropa dan Asia Tenggara. Kami memberi profesional internasional satu orang tepercaya di Jakarta — yang memahami cara kerja Anda dan cara kerja Indonesia.',
+      ],
+      pillars: [
+        { title: 'Bahasa', text: 'Bahasa Indonesia asli, bahasa Inggris fasih. Tidak ada yang hilang di antaranya.' },
+        { title: 'Waktu', text: 'Jakarta bekerja saat Eropa tidur. Pagi Anda dimulai dengan kemajuan.' },
+        { title: 'Budaya', text: 'Etika dan hubungan lokal, ditangani dengan cermat.' },
+      ],
+    },
+    services: {
+      eyebrow: 'Layanan',
+      title: 'Tiga cara kami membantu Anda',
+      titleAccent: 'bekerja di Indonesia.',
+      lede: 'Layanan terpisah, satu standar pelayanan. Mulai dari yang Anda butuhkan hari ini — semuanya saling melengkapi seiring Anda berkembang.',
+    },
+    why: {
+      eyebrow: 'Mengapa Work With Happy',
+      title: 'Pengetahuan lokal.',
+      titleAccent: 'Standar internasional.',
+      items: [
+        { title: 'Keahlian berbasis Indonesia', text: 'Hadir di Jakarta, dengan pengetahuan langsung tentang cara bisnis lokal berjalan.' },
+        { title: 'Komunikasi dua bahasa', text: 'Bahasa Inggris yang jelas untuk Anda, bahasa Indonesia yang alami untuk mitra, vendor, dan tim Anda.' },
+        { title: 'Jam Eropa & Asia', text: 'Pekerjaan berjalan semalaman, dengan waktu bersama untuk panggilan di pagi hari Anda.' },
+        { title: 'Kefasihan budaya', text: 'Hierarki, nada, dan waktu ditangani dengan benar — agar kepercayaan tumbuh lebih cepat.' },
+        { title: 'Dukungan pribadi & bertanggung jawab', text: 'Anda bekerja langsung dengan Happy. Tanpa call center, tanpa serah terima anonim.' },
+      ],
+    },
+    founder: {
+      eyebrow: 'Kenali pendirinya',
+      title: 'Halo, saya Happy.',
+      paragraphs: [
+        'Selama 13 tahun saya bekerja di bagian penjualan hotel bintang lima, melayani tamu yang memperhatikan setiap detail — di mana tidak ada yang boleh terlambat dan semuanya harus benar sejak awal.',
+        'Kini saya membawa standar yang sama untuk profesional internasional yang bekerja dengan Indonesia. Saat bekerja dengan saya, Anda bekerja langsung dengan saya: satu orang tepercaya yang memahami bisnis Anda dan memahami Jakarta.',
+      ],
+      signature: 'Happy Gultom',
+      role: 'Pendiri, Work With Happy',
+      link: 'Baca kisah Happy',
+      photoAlt: 'Potret Happy Gultom dengan tangan bersilang, mengenakan gaun putih',
+    },
+    vault: {
+      eyebrow: 'Produk digital',
+      title: 'B2B Outreach',
+      titleAccent: 'Template Vault.',
+      text: 'Sistem outreach siap pakai untuk tim penjualan internasional dan pendiri. Edit, sesuaikan dengan merek Anda, dan mulai kampanye berikutnya hari ini.',
+      link: 'Lihat isinya',
+    },
+    insights: {
+      eyebrow: 'Wawasan',
+      title: 'Panduan praktis untuk',
+      titleAccent: 'berbisnis di Indonesia.',
+      lede: 'Panduan yang jelas dan berbasis pengalaman tentang operasional, masuk pasar, budaya, dan bahasa. Artikel ditulis dalam bahasa Inggris.',
+    },
+    final: {
+      title: 'Mari buat berbisnis',
+      titleAccent: 'di Indonesia lebih mudah.',
+      text: 'Panggilan singkat tanpa kewajiban adalah cara terbaik untuk memulai. Ceritakan kebutuhan Anda, dan saya akan menjawab dengan jujur bagaimana saya bisa membantu.',
+    },
+  },
+
+  servicesPage: {
+    eyebrow: 'Layanan',
+    title: 'Dukungan untuk setiap tahap',
+    titleAccent: 'pekerjaan Anda di Indonesia.',
+    lede: 'Jalankan operasional, perluas jaringan, dan kuasai bahasanya. Tiga layanan fokus, diberikan secara pribadi dari Jakarta.',
+    process: {
+      eyebrow: 'Cara memulai',
+      title: 'Awal yang jelas,',
+      titleAccent: 'dalam tiga langkah.',
+      steps: [
+        { title: 'Panggilan singkat', text: 'Panggilan 15 menit tentang tujuan, jadwal, dan kebutuhan utama Anda.' },
+        { title: 'Proposal tertulis', text: 'Ruang lingkup dan harga yang jelas secara tertulis, biasanya dalam 24 jam.' },
+        { title: 'Pekerjaan dimulai', text: 'Kami menyiapkan akses, menyepakati cara berkomunikasi, lalu mulai bekerja.' },
+      ],
+    },
+    unsure: {
+      title: 'Belum yakin layanan mana yang cocok?',
+      text: 'Ceritakan apa yang ingin Anda capai di Indonesia. Saya akan menunjukkan titik awal yang tepat — meskipun itu bukan salah satu layanan saya.',
+    },
+  },
+
+  services: { va, b2b, bahasa },
+
+  vaMorning: {
+    eyebrow: 'Seperti apa hasilnya',
+    title: 'Pagi Anda,',
+    titleAccent: 'sudah beres.',
+    lede: 'Contoh satu hari. Jakarta lima sampai enam jam lebih awal dari Eropa Tengah, jadi semua ini selesai sebelum Anda membuka laptop.',
+    timeSub: 'Jakarta',
+    awaySub: 'Berlin',
+    timeline: [
+      { wib: '07:00', away: '01:00', task: 'Email dirapikan', detail: 'Email rutin dibalas. Tiga ditandai untuk keputusan Anda.' },
+      { wib: '09:30', away: '03:30', task: 'Rapat dikonfirmasi', detail: 'Panggilan hari Selasa dikonfirmasi, agenda terkirim.' },
+      { wib: '11:00', away: '05:00', task: 'Tindak lanjut vendor', detail: 'Dua penawaran dari Jakarta diterima dan dibandingkan.' },
+      { wib: '13:00', away: '07:00', task: 'Kunjungan direncanakan', detail: 'Hotel, sopir, dan tempat rapat untuk kunjungan Jakarta Anda sudah dipesan.' },
+      { wib: '14:30', away: '08:30', task: 'Ringkasan harian terkirim', detail: 'Satu pesan singkat: selesai, tertunda, dan yang butuh Anda.' },
+    ],
+  },
+
+  vault: {
+    eyebrow: 'Produk digital · B2B Outreach Template Vault',
+    title: 'Outreach yang terdengar tepat,',
+    titleAccent: 'sejak pesan pertama.',
+    lede: 'Sistem outreach yang dapat diedit untuk tim penjualan B2B internasional, pendiri, dan manajer ekspansi. Semua yang Anda perlukan untuk merencanakan, menulis, dan melacak kampanye berikutnya.',
+    priceLabel: 'Harga peluncuran',
+    referenceLabel: 'Nilai referensi',
+    price: '$29',
+    reference: '$49',
+    priceNote: 'Pembayaran satu kali · USD',
+    manualNote: 'Kirim pesan dan Anda akan menerima detail pembayaran serta file secara langsung.',
+    audienceTitle: 'Dibuat untuk',
+    audience: ['Tim penjualan B2B internasional', 'Pendiri yang melakukan outreach sendiri', 'Manajer ekspansi dan kemitraan'],
+    insideTitle: 'Yang Anda terima',
+    inside: [
+      { count: '7', title: 'Modul playbook Word', text: 'Playbook yang dapat diedit dalam tujuh modul, siap disesuaikan dengan produk, pasar, dan gaya Anda.', format: '.docx' },
+      { count: '4', title: 'Aset visual animasi', text: 'Empat visual animasi agar outreach dan presentasi Anda lebih menonjol.', format: 'File visual' },
+      { count: '4', title: 'Tab pelacak pipeline Excel', text: 'Pelacak empat tab untuk mengikuti setiap kontak dari pesan pertama hingga rapat.', format: '.xlsx' },
+    ],
+    valueTitle: 'Mengapa ini membantu',
+    value: [
+      'Mulai kampanye dalam hitungan jam, bukan membuat template dari nol.',
+      'Beri seluruh tim satu struktur dan nada yang konsisten.',
+      'Lihat pipeline Anda dengan jelas dan jangan pernah lupa menindaklanjuti.',
+    ],
+    upsell: {
+      eyebrow: 'Termasuk dalam pembelian',
+      title: 'Tinjauan gratis 15 menit.',
+      text: 'Setelah menggunakan Vault, jadwalkan tinjauan gratis 15 menit atas outreach Anda. Jika Anda ingin bantuan langsung, kita bisa membicarakan retainer bulanan.',
+    },
+    faq: [
+      { q: 'Perangkat lunak apa yang dibutuhkan?', a: 'Microsoft Word dan Excel, atau program apa pun yang dapat membuka file .docx dan .xlsx, seperti Google Docs dan Google Sheets.' },
+      { q: 'Bisakah saya mengedit dan memberi merek pada template?', a: 'Bisa. Semuanya dapat diedit sepenuhnya untuk digunakan di perusahaan Anda.' },
+      { q: 'Apakah hanya untuk Indonesia?', a: 'Tidak. Strukturnya cocok untuk outreach B2B apa pun, dibentuk dari pengalaman di pasar Indonesia dan Asia Tenggara.' },
+    ],
+    seo: {
+      title: 'B2B Outreach Template Vault — Playbook & Pelacak Pipeline',
+      description:
+        'Sistem outreach B2B yang dapat diedit: playbook Word tujuh modul, empat aset visual animasi, dan pelacak pipeline Excel empat tab. Harga peluncuran $29.',
+    },
+  },
+
+  insights: {
+    eyebrow: 'Wawasan',
+    title: 'Berbisnis di Indonesia,',
+    titleAccent: 'dijelaskan dengan jelas.',
+    lede: 'Panduan praktis untuk pendiri, eksekutif, dan tim masuk pasar. Panduan baru sedang disiapkan dalam bahasa Inggris — masing-masing terhubung ke layanan yang menerapkannya.',
+    all: 'Semua topik',
+    seo: {
+      title: 'Wawasan — Berbisnis di Indonesia',
+      description:
+        'Panduan praktis tentang operasional, masuk pasar, etika bisnis, dan Bahasa Indonesia untuk profesional internasional yang bekerja dengan Indonesia.',
+    },
+  },
+
+  article: {
+    covers: 'Isi panduan ini',
+    statusTitle: 'Panduan ini sedang ditulis.',
+    statusText: 'Ingin menerimanya saat siap — atau butuh jawaban lebih cepat? Kirim pesan ke Happy.',
+    statusCta: 'Tanya Happy sekarang',
+    relatedEyebrow: 'Terapkan dalam praktik',
+    more: 'Wawasan lainnya',
+  },
+
+  about: {
+    eyebrow: 'Tentang Happy',
+    title: 'Standar bintang lima,',
+    titleAccent: 'untuk bisnis Anda di Indonesia.',
+    lede: 'Work With Happy didirikan oleh Happy Gultom untuk memberi profesional internasional satu orang yang tepercaya dan cakap di Indonesia.',
+    photoAlt: 'Happy Gultom berdiri di lobi hotel dengan blazer dan gaun putih',
+    story: {
+      eyebrow: 'Kisahnya',
+      paragraphs: [
+        'Selama 13 tahun, saya bekerja di bagian penjualan hotel bintang lima. Tamu saya termasuk delegasi pemerintah dan kedutaan — orang-orang yang memperhatikan setiap detail dan tidak menoleransi keterlambatan.',
+        'Pekerjaan itu mengajari saya apa yang dibutuhkan profesional internasional saat datang ke Indonesia: seseorang yang memahami standar mereka, berbicara dalam bahasa mereka, dan tahu bagaimana segala sesuatu benar-benar berjalan di sini.',
+        'Work With Happy membawa pengalaman itu kepada pendiri, eksekutif, dan tim yang bekerja dengan Indonesia — melalui dukungan eksekutif, masuk pasar, dan pelatihan bahasa.',
+      ],
+    },
+    facts: {
+      title: 'Sekilas',
+      items: [
+        { label: 'Pengalaman', value: '13 tahun di penjualan hotel bintang lima' },
+        { label: 'Bahasa', value: 'Indonesia (asli), Inggris (fasih)' },
+        { label: 'Berbasis di', value: 'Jakarta, Indonesia' },
+        { label: 'Melayani', value: 'Klien di Eropa dan Asia' },
+      ],
+    },
+    values: {
+      eyebrow: 'Cara saya bekerja',
+      title: 'Tiga janji',
+      titleAccent: 'untuk setiap klien.',
+      items: [
+        { title: 'Kerahasiaan', text: 'Informasi Anda tetap rahasia. NDA dipersilakan.' },
+        { title: 'Kejelasan', text: 'Ruang lingkup, harga, dan laporan yang jelas. Tanpa kejutan.' },
+        { title: 'Kepedulian', text: 'Setiap klien diperlakukan seperti tamu terpenting di hotel.' },
+      ],
+    },
+    seo: {
+      title: 'Tentang Happy Gultom — Pendiri Work With Happy',
+      description:
+        'Happy Gultom berpengalaman 13 tahun di penjualan hotel bintang lima. Kini ia membantu profesional internasional berbisnis di Indonesia dari Jakarta.',
+    },
+  },
+
+  contact: {
+    eyebrow: 'Kontak',
+    title: 'Mari bicarakan',
+    titleAccent: 'rencana Anda di Indonesia.',
+    lede: 'Pilih kebutuhan Anda di bawah, atau kirim pesan langsung. Anda akan menerima balasan dalam 24 jam.',
+    routesTitle: 'Apa yang bisa saya bantu?',
+    routes: [
+      { intent: 'discovery', title: 'Dukungan eksekutif', text: 'Email, kalender, vendor, dan kunjungan di Jakarta.' },
+      { intent: 'marketEntry', title: 'Masuk ke Indonesia', text: 'Pemetaan, outreach, dan rapat.' },
+      { intent: 'language', title: 'Belajar bahasa Indonesia', text: 'Les bahasa bisnis dan etika.' },
+      { intent: 'vault', title: 'Sumber daya outreach', text: 'B2B Outreach Template Vault, $29.' },
+      { intent: 'contact', title: 'Kemitraan', text: 'Kolaborasi, rujukan, dan ide lainnya.' },
+    ],
+    direct: 'Kontak langsung',
+    whatsapp: 'WhatsApp',
+    email: 'Email',
+    linkedin: 'LinkedIn',
+    hours: 'Senin sampai Jumat, waktu Jakarta (WIB, UTC+7). Sesi bahasa akhir pekan dengan perjanjian.',
+    form: {
+      title: 'Tulis pesan',
+      intro: 'Formulir ini menyiapkan pesan Anda. Anda memilih untuk mengirimnya lewat WhatsApp atau email — tidak ada yang disimpan di situs ini.',
+      name: 'Nama Anda',
+      company: 'Perusahaan',
+      topic: 'Topik',
+      message: 'Pesan',
+      messagePlaceholder: 'Beberapa kalimat tentang kebutuhan dan jadwal Anda.',
+      sendWhatsapp: 'Kirim lewat WhatsApp',
+      sendEmail: 'Kirim lewat email',
+      required: 'Mohon isi nama dan pesan singkat.',
+      from: 'Dari',
+    },
+    seo: {
+      title: 'Hubungi Happy Gultom — Work With Happy',
+      description:
+        'Jadwalkan panggilan, panggilan masuk pasar, atau sesi uji coba Bahasa Indonesia. Balasan dalam 24 jam, dari Jakarta.',
+    },
+  },
+
+  notFound: {
+    title: 'Halaman tidak ditemukan.',
+    text: 'Tautan mungkin sudah lama atau salah ketik. Halaman berikut mungkin membantu:',
+    home: 'Kembali ke beranda',
+  },
+}

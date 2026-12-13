@@ -1,41 +1,45 @@
 <script setup lang="ts">
-import SiteHeader from './components/SiteHeader.vue'
-import HeroSection from './components/HeroSection.vue'
-import DaySection from './components/DaySection.vue'
-import ServicesBento from './components/ServicesBento.vue'
-import BeforeAfter from './components/BeforeAfter.vue'
-import AboutSection from './components/AboutSection.vue'
-import QuoteBanner from './components/QuoteBanner.vue'
-import ProcessSteps from './components/ProcessSteps.vue'
-import TestimonialsSection from './components/TestimonialsSection.vue'
-import WorkTogether from './components/WorkTogether.vue'
-import FaqSection from './components/FaqSection.vue'
-import ContactSection from './components/ContactSection.vue'
-import StatementPause from './components/StatementPause.vue'
+import SiteHeader from './components/layout/SiteHeader.vue'
+import SiteFooter from './components/layout/SiteFooter.vue'
+import { useI18n } from './i18n'
+import { headFor } from './seo'
+
+const { t, locale } = useI18n()
+const route = useRoute()
+
+const pageHead = computed(() => headFor(route, t.value))
+
+useHead(() => ({
+  htmlAttrs: { lang: locale.value },
+  title: pageHead.value.title,
+  meta: [
+    { name: 'description', content: pageHead.value.description },
+    { name: 'robots', content: pageHead.value.noindex ? 'noindex, follow' : 'index, follow' },
+    { property: 'og:site_name', content: 'Work With Happy' },
+    { property: 'og:type', content: pageHead.value.type === 'article' ? 'article' : 'website' },
+    { property: 'og:title', content: pageHead.value.title },
+    { property: 'og:description', content: pageHead.value.description },
+    { property: 'og:url', content: `${pageHead.value.origin}${pageHead.value.path}` },
+    { property: 'og:image', content: pageHead.value.image },
+    { property: 'og:locale', content: locale.value === 'id' ? 'id_ID' : 'en_US' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: pageHead.value.title },
+    { name: 'twitter:description', content: pageHead.value.description },
+    { name: 'twitter:image', content: pageHead.value.image },
+  ],
+  link: [{ rel: 'canonical', href: `${pageHead.value.origin}${pageHead.value.path}` }],
+  script: pageHead.value.jsonLd.map((value) => ({
+    type: 'application/ld+json',
+    textContent: JSON.stringify(value).replace(/</g, '\\u003c'),
+  })),
+}))
 </script>
 
 <template>
+  <a href="#main" class="skip-link">{{ t.common.skip }}</a>
   <SiteHeader />
-  <main>
-    <HeroSection />
-    <StatementPause
-      lead="You started your business to do the work you love —"
-      accent="not to answer emails at midnight."
-      tone="blush"
-    />
-    <DaySection />
-    <ServicesBento />
-    <BeforeAfter />
-    <AboutSection />
-    <QuoteBanner />
-    <ProcessSteps />
-    <TestimonialsSection />
-    <StatementPause
-      lead="Your time is the most valuable thing you have."
-      accent="Spend it where it matters."
-    />
-    <WorkTogether />
-    <FaqSection />
-    <ContactSection />
+  <main id="main" tabindex="-1">
+    <NuxtPage />
   </main>
+  <SiteFooter />
 </template>

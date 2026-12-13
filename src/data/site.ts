@@ -1,127 +1,111 @@
-// Content for Happy Gultom's virtual assistant website.
-// Keep the copy short and in simple English.
+// Language-independent data for Work With Happy.
+// All visible copy lives in src/i18n (en.ts and id.ts).
+
+export const SITE_URL = 'https://workwithhappy.com'
+export const BRAND = 'Work With Happy'
+export const FOUNDER = 'Happy Gultom'
 
 const WHATSAPP_NUMBER = '6281113021551'
 
-export function whatsappLink(message = "Hi Happy! I'd like to know more about your virtual assistant services.") {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
-}
-
 export const contact = {
+  whatsappNumber: WHATSAPP_NUMBER,
   whatsappDisplay: '+62 811-1302-1551',
   email: 'happygultom@workwithhappy.com',
   linkedin: 'https://www.linkedin.com/in/happy-gultom-6b2bb064/',
+  city: 'Jakarta',
+  country: 'Indonesia',
+}
+
+/**
+ * What the visitor wants to do. Every CTA on the site maps to one intent,
+ * so the button label, the destination and the prefilled message always match.
+ */
+export type Intent = 'discovery' | 'marketEntry' | 'language' | 'vault' | 'contact'
+
+/**
+ * OPTIONAL booking pages (Calendly, Cal.com, TidyCal…).
+ * Leave empty to open WhatsApp with a message prefilled for that intent.
+ * Paste a URL to send that CTA straight to a booking page instead.
+ */
+export const bookingLinks: Record<Exclude<Intent, 'vault'>, string> = {
+  discovery: '',
+  marketEntry: '',
+  language: '',
+  contact: '',
+}
+
+/**
+ * OPTIONAL checkout URL for the B2B Outreach Template Vault (Gumroad, Lemon Squeezy, Payhip…).
+ * While empty, the Vault CTA becomes "Request the bundle" and opens a prefilled WhatsApp message.
+ */
+export const vaultCheckoutUrl = ''
+
+export function whatsappLink(text: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+}
+
+export function mailtoLink(subject: string, body = '') {
+  const q = new URLSearchParams({ subject, body }).toString().replace(/\+/g, '%20')
+  return `mailto:${contact.email}?${q}`
 }
 
 export const images = {
-  logo: '/logo_happy-removebg-preview-e1786027627166.png',
-  hero: '/happy-3.jpeg',
-  about: '/Happy-2.jpeg',
-  banner: '/Pict-2.jpeg',
-  seated: '/WhatsApp-Image-2026-07-28-at-10.21.40-AM.jpeg',
-  portrait: '/Happy-Gultom.jpeg',
-  standing: '/IMG-20260801-WA0000.jpg',
+  hero: { src: '/happy-3.jpeg', width: 888, height: 950 },
+  lobby: { src: '/Happy-2.jpeg', width: 888, height: 1600 },
+  portrait: { src: '/Happy-Gultom.jpeg', width: 550, height: 749 },
+  studio: { src: '/Pict-2.jpeg', width: 1067, height: 894 },
+  seated: { src: '/WhatsApp-Image-2026-07-28-at-10.21.40-AM.jpeg', width: 854, height: 1280 },
+  standing: { src: '/IMG-20260801-WA0000.jpg', width: 1068, height: 1600 },
 }
 
-export const navLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'How it works', href: '#process' },
-  { label: 'About', href: '#about' },
-  { label: 'FAQ', href: '#faq' },
-]
+/** Homepage hero background. AVIF first, JPEG fallback. */
+export const heroBackground = {
+  avif: '/brand/brand_discussion.avif',
+  jpg: '/brand/brand_discussion-1600.jpg',
+  width: 3270,
+  height: 2180,
+}
 
-export const stats = [
-  { value: '13+', label: 'years in five-star hotel sales' },
-  { value: '15+', label: 'hours back in your week' },
-  { value: '24h', label: 'reply time, every time' },
-  { value: '2', label: 'languages: English & Indonesian' },
-]
+/** Used for link previews (Open Graph / social cards). */
+export const ogImage = '/happy-3.jpeg'
 
-/** A real day of work — shown, not described. Times in WIB and Central Europe. */
-export const dayTimeline = [
-  { wib: '07:00', away: '01:00', task: 'Sort your inbox', detail: 'Reply to the easy emails. Flag the three that need you.' },
-  { wib: '09:30', away: '03:30', task: 'Confirm your meetings', detail: 'Send agendas and reminders for Tuesday.' },
-  { wib: '11:00', away: '05:00', task: 'Research for you', detail: 'Compare five venues for your team offsite.' },
-  { wib: '13:00', away: '07:00', task: 'Book your trip', detail: 'Flight and hotel for Singapore, added to your calendar.' },
-  { wib: '14:30', away: '08:30', task: 'Send your daily summary', detail: 'One short message. Everything in one place.' },
-]
+export type ServiceKey = 'va' | 'b2b' | 'bahasa'
 
-export const todoList = [
-  { text: 'Reply to 47 unread emails', handled: true },
-  { text: 'Move Thursday call with the supplier', handled: true },
-  { text: 'Book flights for the Singapore trip', handled: true },
-  { text: 'Find a hotel near the conference', handled: true },
-  { text: 'Prepare agenda for Monday meeting', handled: true },
-  { text: 'Schedule this week’s social posts', handled: true },
-  { text: 'Update client list in the spreadsheet', handled: true },
-  { text: 'Research three new suppliers', handled: true },
-  { text: 'Close the deal with the new client', handled: false },
-  { text: 'Plan next quarter’s strategy', handled: false },
-  { text: 'Dinner with family at 7', handled: false },
-]
+export const routes = {
+  home: '/',
+  services: '/services',
+  va: '/services/executive-virtual-assistant',
+  b2b: '/services/b2b-sales-market-entry',
+  bahasa: '/services/bahasa-indonesia-tutoring',
+  insights: '/resources/insights',
+  vault: '/resources/b2b-template-vault',
+  about: '/about',
+  contact: '/contact',
+} as const
 
-export const steps = [
-  { title: 'Say hello', text: 'Send me a WhatsApp message. Tell me what takes up your time.' },
-  { title: 'Free call', text: 'A short, free call. We agree on what I will take off your plate.' },
-  { title: 'Clear proposal', text: 'You get a written plan and price within 24 hours. No hidden fees.' },
-  { title: 'I get to work', text: 'I learn your tools and the way you like things done. Then I start.' },
-]
+export const serviceIntent: Record<ServiceKey, Intent> = {
+  va: 'discovery',
+  b2b: 'marketEntry',
+  bahasa: 'language',
+}
 
-export const testimonials = [
-  {
-    quote: 'Happy ran my inbox and calendar for months while I focused on my guests.',
-    name: 'Anna K.',
-    role: 'Boutique Hotel Owner',
-    place: 'Germany',
-  },
-  {
-    quote: 'Our delegation was treated exactly as promised — protocol perfect, warm and effortless.',
-    name: 'Daniel R.',
-    role: 'Trade Consultant',
-    place: 'Netherlands',
-  },
-]
+export const serviceImage: Record<ServiceKey, keyof typeof images> = {
+  va: 'lobby',
+  b2b: 'portrait',
+  bahasa: 'seated',
+}
 
-export const plans = [
-  {
-    name: 'One task',
-    for: 'For a single project',
-    examples: ['Clean up a messy inbox', 'Plan a business trip', 'Research a new market'],
-    featured: false,
-  },
-  {
-    name: 'Monthly support',
-    for: 'For busy founders',
-    examples: ['Inbox & calendar, every day', 'Set hours each month', 'Monthly check-in call'],
-    featured: true,
-  },
-  {
-    name: 'Your right hand',
-    for: 'For executives & small teams',
-    examples: ['Everything in Monthly', 'Travel & social media scheduling', 'Priority replies'],
-    featured: false,
-  },
-]
-
-export const faqs = [
-  {
-    q: 'You are in Indonesia. Will the time difference be a problem?',
-    a: 'It is actually a benefit. I work on Indonesian time (WIB/WITA), so I overlap with Asia-Pacific and part of the European day. Much of your work is done before you wake up.',
-  },
-  {
-    q: 'What tools do you use?',
-    a: 'Yours. Gmail, Outlook, Google Calendar, Notion, Slack, WhatsApp — I learn the tools you already use before I start, so nothing changes for you.',
-  },
-  {
-    q: 'Is my information safe?',
-    a: 'Yes. Your emails, files and clients stay private. I am happy to sign an NDA before we start.',
-  },
-  {
-    q: 'Do I need to sign up for a long time?',
-    a: 'No. You can start with one task or one month. There is no minimum lock-in.',
-  },
-  {
-    q: 'How do I pay?',
-    a: 'You get a clear invoice for the agreed work. No hidden fees, no surprises.',
-  },
-]
+/** Machine-readable prices, used by structured data. Display copy lives in i18n. */
+export const offers = {
+  va: [
+    { name: 'Trial Pack — 10 hours', price: 300 },
+    { name: 'Starter — 20 hours per month', price: 550 },
+    { name: 'Growth — 40 hours per month', price: 1050 },
+  ],
+  b2b: [] as { name: string; price: number }[],
+  bahasa: [
+    { name: 'Weekday session, per hour', price: 10 },
+    { name: 'Weekend session, per hour', price: 20 },
+  ],
+  vault: { price: 29, referencePrice: 49 },
+}
