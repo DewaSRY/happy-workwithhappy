@@ -5,6 +5,7 @@ import { useCta } from '../composables/useCta'
 import { vReveal } from '../directives/reveal'
 import { useI18n } from '../i18n'
 import AppIcon from '../components/ui/AppIcon.vue'
+import HappyNote from '../components/ui/HappyNote.vue'
 import PageHero from '../components/sections/PageHero.vue'
 
 const { t } = useI18n()
@@ -51,9 +52,9 @@ function send(channel: 'whatsapp' | 'email') {
     :accent="t.contact.titleAccent"
     :lede="t.contact.lede"
     :crumbs="[{ label: t.common.home, to: routes.home }, { label: t.nav.contact }]"
-    image="seated"
-    :image-alt="t.services.bahasa.photoAlt"
-  />
+  >
+    <template #aside><HappyNote v-reveal="120" v-bind="t.notes.contact" /></template>
+  </PageHero>
 
   <section class="section section--white" aria-labelledby="routes-title">
     <div class="container">

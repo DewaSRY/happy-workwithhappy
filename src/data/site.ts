@@ -52,13 +52,14 @@ export function mailtoLink(subject: string, body = '') {
   return `mailto:${contact.email}?${q}`
 }
 
-export const images = {
-  hero: { src: '/happy-3.jpeg', width: 888, height: 950 },
-  lobby: { src: '/Happy-2.jpeg', width: 888, height: 1600 },
-  portrait: { src: '/Happy-Gultom.jpeg', width: 550, height: 749 },
-  studio: { src: '/Pict-2.jpeg', width: 1067, height: 894 },
-  seated: { src: '/WhatsApp-Image-2026-07-28-at-10.21.40-AM.jpeg', width: 854, height: 1280 },
-  standing: { src: '/IMG-20260801-WA0000.jpg', width: 1068, height: 1600 },
+/**
+ * Happy's photos. She prefers to keep her face to the About page, so do not use these anywhere else.
+ * Other pages introduce her through `HappyNote`. Cutouts are cropped to stand on a section's bottom edge.
+ */
+export const aboutPhotos = {
+  front: { src: '/happy-immage/happy-front-cutout.webp', width: 712, height: 1063 },
+  lookUp: { src: '/happy-immage/happy-look-up-cutout.webp', width: 512, height: 1068 },
+  original: '/happy-immage/happy-image-happy-look-front.jpeg',
 }
 
 /** Homepage hero background. AVIF first, JPEG fallback. */
@@ -70,7 +71,7 @@ export const heroBackground = {
 }
 
 /** Used for link previews (Open Graph / social cards). */
-export const ogImage = '/happy-3.jpeg'
+export const ogImage = '/brand/og-card.jpg'
 
 export type ServiceKey = 'va' | 'b2b' | 'bahasa'
 
@@ -90,12 +91,6 @@ export const serviceIntent: Record<ServiceKey, Intent> = {
   va: 'discovery',
   b2b: 'marketEntry',
   bahasa: 'language',
-}
-
-export const serviceImage: Record<ServiceKey, keyof typeof images> = {
-  va: 'lobby',
-  b2b: 'portrait',
-  bahasa: 'seated',
 }
 
 /** Machine-readable prices, used by structured data. Display copy lives in i18n. */

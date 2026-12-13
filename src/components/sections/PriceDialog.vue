@@ -1,13 +1,14 @@
 <script setup lang="ts">
 // The price reveal. Mounted once in App.vue and opened by any PriceButton.
 // wait → roll: the figure fills a dark stage and its digits roll in.
-// rest: the figure steps back to its place and Happy takes the stage with the call button.
+// rest: the figure steps back to its place and Happy's note takes the stage with the call button.
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { planNote, usePriceReveal } from '../../composables/usePriceReveal'
-import { contact, images, phoneLink } from '../../data/site'
+import { contact, phoneLink } from '../../data/site'
 import { useI18n } from '../../i18n'
 import AppIcon from '../ui/AppIcon.vue'
 import CtaButton from '../ui/CtaButton.vue'
+import HappyNote from '../ui/HappyNote.vue'
 import RollingFigure from '../ui/RollingFigure.vue'
 
 const { t } = useI18n()
@@ -90,8 +91,8 @@ function onClose() {
     @close="onClose"
   >
     <div v-if="current && plan && invite" class="layout">
-      <div class="portrait">
-        <img :src="images.hero.src" :width="images.hero.width" :height="images.hero.height" :alt="t.home.hero.photoAlt" />
+      <div class="greeting">
+        <HappyNote v-bind="t.notes.price" />
       </div>
 
       <div class="content">
@@ -159,8 +160,7 @@ function onClose() {
 }
 
 .layout { display: grid; grid-template-columns: 0.8fr 1fr; min-height: 100%; }
-.portrait { overflow: hidden; clip-path: inset(0); transition: clip-path 1.1s var(--ease); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 30%; transition: transform 1.6s var(--ease); }
+.greeting { display: grid; place-items: center; padding: var(--space-4) var(--space-3); background: var(--oat); overflow: hidden; clip-path: inset(0); transition: clip-path 1.1s var(--ease); }
 .content { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 4vw, 3rem); }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: var(--space-3); padding-right: 3rem; font-size: var(--fs-small); }
@@ -192,23 +192,22 @@ function onClose() {
 .is-stage .amount { transform: translate(var(--stage-x), var(--stage-y)) scale(var(--stage-scale)); transition: opacity 0.5s var(--ease), filter 0.7s var(--ease); }
 .is-waiting .amount { opacity: 0; filter: blur(8px); transition: none; }
 .is-stage .after { opacity: 0; transform: translateY(1rem); pointer-events: none; transition: none; }
-.is-stage .portrait { clip-path: inset(0 100% 0 0); transition: none; }
-.is-stage .portrait img { transform: scale(1.12); transition: none; }
+.is-stage .greeting { clip-path: inset(0 100% 0 0); transition: none; }
 
 @media (max-width: 48rem) {
   .price-dialog { width: 100vw; height: 100dvh; border-radius: 0; }
-  .layout { grid-template-columns: 1fr; grid-template-rows: minmax(11rem, 34dvh) 1fr; }
-  .portrait { position: static; }
-  .portrait img { height: 34dvh; min-height: 11rem; object-position: 50% 32%; }
+  .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .greeting { padding: 3.75rem var(--space-3) 0; }
+  .greeting :deep(.note) { --pocket: 4.5rem; padding-top: 0; }
   .tabs { margin-bottom: var(--space-2); padding-right: 0; }
   .invite { padding-top: var(--space-3); gap: 0.75rem; }
 }
-/* Short phones: give up photo and supporting text so the call button stays in view */
+/* Short phones: give up the note and supporting text so the call button stays in view */
 @media (max-width: 48rem) and (max-height: 48rem) {
-  .layout { grid-template-rows: minmax(6rem, 22dvh) 1fr; }
-  .portrait img { height: 22dvh; min-height: 6rem; object-position: 50% 26%; }
+  .layout { grid-template-rows: 1fr; }
+  .greeting { display: none; }
   .content { padding-block: 1rem; }
-  .tabs { margin-bottom: var(--space-1); }
+  .tabs { margin-bottom: var(--space-1); padding-right: 3.5rem; }
   .invite { padding-top: var(--space-2); }
   .invite .h2 { font-size: 1.6rem; }
   .invite-text { display: none; }

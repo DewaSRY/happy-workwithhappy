@@ -84,7 +84,7 @@ This applies to:
 - Translation parity; never silently add a claim in one language.
 
 ## Assets
-- Photography: founder portraits in `public/` (warm hotel-lobby set and white studio set). Prefer warm, natural, coffee-toned images of Jakarta and real meetings; avoid staged stock.
+- Photography: Happy prefers not to show her face widely. Use only the two studio photos in `public/happy-immage/`, and only on the About page. The older portraits in `public/` are retired. Elsewhere, prefer warm, natural, coffee-toned images of Jakarta and real meetings; avoid staged stock.
 - Wordmark: typographic "H" monogram + "Work With Happy" in DM Serif Display (`src/components/layout/BrandMark.vue`). The older colourful raster logo in `public/` is retired and should be replaced by a designed logo in the new palette.
 
 See `DESIGN.md` for visual rules and `CONTENT.md` for publishing workflow.

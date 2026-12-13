@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { articles, type Article } from '../data/articles'
-import { heroBackground, images, routes, type ServiceKey } from '../data/site'
+import { heroBackground, routes, type ServiceKey } from '../data/site'
 import { vReveal } from '../directives/reveal'
 import { useI18n } from '../i18n'
 import AppIcon from '../components/ui/AppIcon.vue'
 import ArticleCard from '../components/ui/ArticleCard.vue'
 import CtaButton from '../components/ui/CtaButton.vue'
+import HappyNote from '../components/ui/HappyNote.vue'
 import PriceButton from '../components/ui/PriceButton.vue'
 import SectionHeading from '../components/ui/SectionHeading.vue'
 import TimeZones from '../components/ui/TimeZones.vue'
@@ -105,24 +106,17 @@ const featured = [articles[0], articles[2], articles[3]].filter((article): artic
   <!-- 05 Founder -->
   <section class="section founder" aria-labelledby="founder-title">
     <div class="container founder-grid">
-      <figure v-reveal class="photo founder-photo">
-        <img
-          :src="images.portrait.src"
-          :width="images.portrait.width"
-          :height="images.portrait.height"
-          :alt="t.home.founder.photoAlt"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
+      <HappyNote
+        v-reveal
+        :title="`${t.about.values.title} ${t.about.values.titleAccent}`"
+        :items="t.about.values.items"
+        :signature="t.home.founder.signature"
+        :role="t.home.founder.role"
+      />
       <div class="founder-copy">
         <span v-reveal class="eyebrow">{{ t.home.founder.eyebrow }}</span>
         <h2 id="founder-title" v-reveal="80" class="h2">{{ t.home.founder.title }}</h2>
         <p v-for="(p, i) in t.home.founder.paragraphs" :key="i" v-reveal="140 + i * 60" class="founder-p">{{ p }}</p>
-        <div v-reveal="260" class="signoff">
-          <p class="signature">{{ t.home.founder.signature }}</p>
-          <p class="label muted">{{ t.home.founder.role }}</p>
-        </div>
         <div v-reveal="300" class="founder-actions">
           <CtaButton intent="contact" variant="secondary" />
           <NuxtLink :to="routes.about" class="link-arrow">{{ t.home.founder.link }} <AppIcon name="arrow-right" /></NuxtLink>
@@ -236,12 +230,9 @@ const featured = [articles[0], articles[2], articles[3]].filter((article): artic
 
 /* Founder */
 .founder-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
-.founder-photo { margin: 0; aspect-ratio: 4 / 5; }
 .founder-copy { display: grid; gap: 1.4rem; justify-items: start; max-width: 36rem; }
 .founder-p { font-size: 1.08rem; color: var(--text-muted); }
 .founder-p:first-of-type { color: var(--ink); font-size: 1.2rem; }
-.signoff { margin-top: 0.5rem; }
-.signature { font-family: var(--font-display); font-style: italic; font-size: 1.8rem; color: var(--espresso); }
 .founder-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
 
 /* Vault */
@@ -266,7 +257,6 @@ const featured = [articles[0], articles[2], articles[3]].filter((article): artic
   .hero-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-zones { width: 100%; }
   .hero::before { background: linear-gradient(0deg, rgba(23, 21, 19, 0.94) 0%, rgba(23, 21, 19, 0.8) 55%, rgba(23, 21, 19, 0.55) 100%); }
-  .founder-photo { max-width: 26rem; }
 }
 @media (max-width: 40rem) {
   .intro-pillars, .insights-grid { grid-template-columns: 1fr; }

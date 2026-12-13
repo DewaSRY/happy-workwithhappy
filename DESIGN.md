@@ -23,6 +23,7 @@ Do not introduce literal colours in templates or component styles. Add a semanti
 |---|---|---|
 | `--ink` | `#171513` | Primary text, navigation, dark sections, primary buttons |
 | `--paper` | `#FAF9F6` | Main page background |
+| `--milk` | `#FDFAF3` | Backdrop for Happy's cutout photos (About only); pair with `.cutout` |
 | `--white` | `#FFFFFF` | Cards and alternating sections |
 | `--charcoal` | `#292522` | Secondary dark surface |
 | `--espresso` | `#4A3428` | Primary coffee accent and primary-button hover |
@@ -116,7 +117,7 @@ Preserve header behaviors when changing navigation:
 
 | Component | Use |
 |---|---|
-| `PageHero` | Standard internal-page hero with eyebrow, title, lede, breadcrumbs and optional image/actions. |
+| `PageHero` | Standard internal-page hero with eyebrow, title, lede, breadcrumbs, actions and an optional `aside` slot. `stage` adds a milk-white backdrop and stands the aside on the bottom edge (About only). |
 | `SectionHeading` | Shared eyebrow, heading, lede and optional slotted content. Defaults to `h2`; choose the semantic level explicitly when hierarchy requires it. |
 | `CtaBand` | Final conversion moment on a standard page. Keep one intent and one concise supporting message. |
 | `ServicePillar` | Repeated service introduction with consistent hierarchy. |
@@ -134,6 +135,7 @@ Preserve header behaviors when changing navigation:
 | `ArticleCard` | Insight listing card with consistent title, category and metadata treatment. |
 | `AppIcon` | Approved bundled Lucide icons. Add icons through `npm run icons`. |
 | `TimeZones` | Shared Jakarta/visitor time-zone presentation. |
+| `HappyNote` | A signed welcome card in an envelope, showing what Happy values. Replaces her portrait outside About. One per page; copy lives in `notes` in i18n. |
 | `VaultVisual` | Product visual for the Template Vault. |
 
 #### `CtaButton`
@@ -155,7 +157,8 @@ Preserve header behaviors when changing navigation:
 
 ### Photography
 
-- Prefer real founder, Jakarta and working-environment photography.
+- Happy's face appears on the About page only, using the two photos in `public/happy-immage/` (`aboutPhotos` in `src/data/site.ts`). Everywhere else, including link previews, introduce her with `HappyNote`.
+- Elsewhere, prefer real Jakarta and working-environment photography.
 - Keep the subject natural, warm and calm; avoid generic staged stock and over-processed effects.
 - Define the crop through the parent aspect ratio and `object-fit`; do not stretch images.
 - Hero imagery may load eagerly when it is the page's primary visual.
@@ -172,7 +175,7 @@ Use the existing `.photo` helper for consistent crop, background and restrained 
 - Use `v-reveal` for section entrance motion. Apply it to meaningful groups, not every child.
 - Entrance duration is 0.9s with `--ease`; route transitions are 0.25s.
 - Interactive movement is limited to underline transitions, a small CTA-arrow nudge, 0.98 press scale and restrained image zoom.
-- The price reveal is the one exception to quiet motion: the figure rolls in on a dark stage for about two seconds, then steps back for Happy's portrait and the call button. It only plays when asked for, any click skips it, and it must always end with the call button as the strongest element.
+- The price reveal is the one exception to quiet motion: the figure rolls in on a dark stage for about two seconds, then steps back for Happy's note and the call button. It only plays when asked for, any click skips it, and it must always end with the call button as the strongest element.
 - Do not add any other looping, parallax or attention-seeking animation.
 - All motion must become effectively instantaneous under `prefers-reduced-motion`.
 

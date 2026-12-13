@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import { articlesFor } from '../data/articles'
 import { planNote } from '../composables/usePriceReveal'
-import { routes, serviceImage, serviceIntent, type ServiceKey } from '../data/site'
+import { routes, serviceIntent, type ServiceKey } from '../data/site'
 import { vReveal } from '../directives/reveal'
 import { useI18n } from '../i18n'
 import AppIcon from '../components/ui/AppIcon.vue'
@@ -11,6 +11,7 @@ import ArticleCard from '../components/ui/ArticleCard.vue'
 import CtaButton from '../components/ui/CtaButton.vue'
 import PriceButton from '../components/ui/PriceButton.vue'
 import FaqList from '../components/ui/FaqList.vue'
+import HappyNote from '../components/ui/HappyNote.vue'
 import SectionHeading from '../components/ui/SectionHeading.vue'
 import CtaBand from '../components/sections/CtaBand.vue'
 import MorningTimeline from '../components/sections/MorningTimeline.vue'
@@ -31,11 +32,10 @@ const related = computed(() => articlesFor(props.service).slice(0, 3))
     :accent="s.titleAccent"
     :lede="s.summary"
     :crumbs="[{ label: t.common.home, to: routes.home }, { label: t.common.services, to: routes.services }, { label: s.nav }]"
-    :image="serviceImage[service]"
-    :image-alt="s.photoAlt"
   >
     <CtaButton :intent="intent" />
     <a href="#pricing" class="btn btn--secondary">{{ t.common.pricing }}</a>
+    <template #aside><HappyNote v-reveal="120" v-bind="t.notes[service]" /></template>
   </PageHero>
 
   <!-- Problem → outcome -->

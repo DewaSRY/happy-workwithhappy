@@ -49,7 +49,6 @@ const va: Service = {
     { q: 'Bagaimana informasi saya dilindungi?', a: 'Email, file, dan kontak Anda tetap rahasia. NDA dapat ditandatangani sebelum pekerjaan dimulai.' },
     { q: 'Bagaimana dengan jam yang tidak terpakai?', a: 'Hal ini disepakati di awal. Tujuannya sederhana: Anda membayar dukungan yang benar-benar Anda gunakan.' },
   ],
-  photoAlt: 'Happy Gultom dengan blazer putih di lobi hotel',
   seo: {
     title: 'Asisten Virtual Eksekutif di Jakarta',
     description:
@@ -102,7 +101,6 @@ const b2b: Service = {
     { q: 'Apakah rapat atau penjualan dijamin?', a: 'Tidak ada mitra jujur yang bisa menjaminnya. Yang Anda dapatkan adalah target yang cermat, outreach dengan bahasa dan nada yang tepat, tindak lanjut yang konsisten, dan laporan mingguan yang jelas.' },
     { q: 'Siapa yang berbicara atas nama perusahaan saya?', a: 'Pesan dan cara memperkenalkan perusahaan Anda disepakati sebelum outreach dimulai. Tidak ada yang dikirim atas nama Anda tanpa persetujuan Anda.' },
   ],
-  photoAlt: 'Potret Happy Gultom dengan tangan bersilang',
   seo: {
     title: 'Dukungan Penjualan B2B & Masuk Pasar Indonesia',
     description:
@@ -153,7 +151,6 @@ const bahasa: Service = {
     { q: 'Kapan saya membayar?', a: 'Pembayaran dilakukan tiga hari sebelum setiap sesi, agar jadwal Anda tetap terjamin.' },
     { q: 'Bisakah perusahaan membayar les untuk tim kami?', a: 'Bisa. Sesi korporat dan Expat Onboarding Bundle dapat ditagihkan ke perusahaan Anda.' },
   ],
-  photoAlt: 'Happy Gultom duduk dan tersenyum dengan blazer putih',
   seo: {
     title: 'Les Bahasa Indonesia untuk Bisnis',
     description:
@@ -259,7 +256,6 @@ export const id: Messages = {
       title: 'Mitra tepercaya Anda untuk berbisnis',
       titleAccent: 'di Indonesia.',
       text: 'Dari operasional eksekutif dan pengembangan bisnis lokal hingga pelatihan bahasa Indonesia, kami membantu profesional internasional menjalankan bisnis di Indonesia dengan percaya diri.',
-      photoAlt: 'Happy Gultom, pendiri Work With Happy, di lobi hotel dengan blazer putih',
       caption: 'Happy Gultom, Pendiri',
       clockLabel: 'Bekerja lintas zona waktu',
     },
@@ -305,7 +301,6 @@ export const id: Messages = {
       signature: 'Happy Gultom',
       role: 'Pendiri, Work With Happy',
       link: 'Baca kisah Happy',
-      photoAlt: 'Potret Happy Gultom dengan tangan bersilang, mengenakan gaun putih',
     },
     vault: {
       eyebrow: 'Produk digital',
@@ -430,12 +425,20 @@ export const id: Messages = {
     more: 'Wawasan lainnya',
   },
 
+  notes: {
+    va: { title: 'Yang Anda bagikan tetap aman bersama saya.', text: 'Email, berkas, dan kontak Anda tetap rahasia. Jika Anda memerlukan NDA, kita tanda tangani sebelum pekerjaan dimulai.' },
+    b2b: { title: 'Anda selalu tahu perkembangannya.', text: 'Ruang lingkup, harga, dan laporan yang jelas. Tanpa kejutan.' },
+    bahasa: { title: 'Kita mulai dari keseharian Anda.', text: 'Peran, rapat, dan tujuan Anda. Setiap pelajaran saya susun dari sana.' },
+    contact: { title: 'Pesan Anda langsung ke saya.', text: 'Anda bekerja langsung dengan saya. Tanpa call center, tanpa dioper ke orang lain.' },
+    price: { title: 'Tanpa kejutan, saya janji.', text: 'Ruang lingkup dan harga yang jelas, disepakati sebelum kita mulai.' },
+  },
+
   about: {
     eyebrow: 'Tentang Happy',
     title: 'Standar bintang lima,',
     titleAccent: 'untuk bisnis Anda di Indonesia.',
     lede: 'Work With Happy didirikan oleh Happy Gultom untuk memberi profesional internasional satu orang yang tepercaya dan cakap di Indonesia.',
-    photoAlt: 'Happy Gultom berdiri di lobi hotel dengan blazer dan gaun putih',
+    photoAlt: 'Happy Gultom duduk di atas kubus putih dengan blazer putih, tersenyum kepada Anda',
     story: {
       eyebrow: 'Kisahnya',
       paragraphs: [
@@ -457,6 +460,7 @@ export const id: Messages = {
       eyebrow: 'Cara saya bekerja',
       title: 'Tiga janji',
       titleAccent: 'untuk setiap klien.',
+      photoAlt: 'Happy tertawa sambil melihat ke atas',
       items: [
         { title: 'Kerahasiaan', text: 'Informasi Anda tetap rahasia. NDA dipersilakan.' },
         { title: 'Kejelasan', text: 'Ruang lingkup, harga, dan laporan yang jelas. Tanpa kejutan.' },

@@ -63,7 +63,7 @@ If a destination is not yet connected, use an honest request label rather than p
 
 ## Image selection and metadata
 
-Choose an image for a clear content role: founder presence, Jakarta context, working environment or a specific service. Do not add photography solely to fill a gap.
+Choose an image for a clear content role: founder presence (About page only), Jakarta context, working environment or a specific service. Do not add photography solely to fill a gap.
 
 Before publishing:
 

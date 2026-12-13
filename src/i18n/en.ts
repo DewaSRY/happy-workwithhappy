@@ -19,7 +19,6 @@ type Service = {
   pricing: { title: string; note: string; plans: Plan[]; terms: string[] }
   upsell: { eyebrow: string; title: string; text: string; link?: string }
   faq: { q: string; a: string }[]
-  photoAlt: string
   seo: { title: string; description: string }
 }
 
@@ -69,7 +68,6 @@ const va: Service = {
     { q: 'How is my information protected?', a: 'Your emails, files and contacts stay private. An NDA can be signed before any work begins.' },
     { q: 'What happens to unused hours?', a: 'We agree on this when you start. The aim is simple: you pay for support you actually use.' },
   ],
-  photoAlt: 'Happy Gultom in a white blazer in a hotel lobby',
   seo: {
     title: 'Executive Virtual Assistant in Jakarta',
     description:
@@ -122,7 +120,6 @@ const b2b: Service = {
     { q: 'Do you guarantee meetings or sales?', a: 'No honest partner can. What you get is careful targeting, outreach in the right language and tone, persistent follow-up and clear weekly reporting.' },
     { q: 'Who speaks for my company?', a: 'We agree on the messaging and how your company is introduced before any outreach starts. Nothing goes out in your name without your approval.' },
   ],
-  photoAlt: 'Portrait of Happy Gultom with arms crossed',
   seo: {
     title: 'B2B Sales & Market-Entry Support in Indonesia',
     description:
@@ -173,7 +170,6 @@ const bahasa: Service = {
     { q: 'When do I pay?', a: 'Payment is made three days before each session. This keeps your time slot reserved.' },
     { q: 'Can my company pay for lessons for our team?', a: 'Yes. Corporate sessions and the Expat Onboarding Bundle can be invoiced to your company.' },
   ],
-  photoAlt: 'Happy Gultom sitting and smiling in a white blazer',
   seo: {
     title: 'Bahasa Indonesia Tutoring for Business',
     description:
@@ -282,7 +278,6 @@ export const en = {
       title: 'Your trusted partner for doing business',
       titleAccent: 'in Indonesia.',
       text: 'From executive operations and local business development to Indonesian language coaching, we help international professionals navigate Indonesia with confidence.',
-      photoAlt: 'Happy Gultom, founder of Work With Happy, in a hotel lobby in a white blazer',
       caption: 'Happy Gultom, Founder',
       clockLabel: 'Working across time zones',
     },
@@ -328,7 +323,6 @@ export const en = {
       signature: 'Happy Gultom',
       role: 'Founder, Work With Happy',
       link: 'Read Happy’s story',
-      photoAlt: 'Portrait of Happy Gultom with arms crossed, wearing a white dress',
     },
     vault: {
       eyebrow: 'Digital product',
@@ -453,12 +447,21 @@ export const en = {
     more: 'More insights',
   },
 
+  // Short first-person notes signed by Happy. They restate commitments made elsewhere on the site.
+  notes: {
+    va: { title: 'What you share stays with me.', text: 'Your emails, files and contacts stay private. If you would like an NDA, we sign it before any work begins.' },
+    b2b: { title: 'You will always know where we stand.', text: 'Clear scope, clear prices and clear updates. No surprises.' },
+    bahasa: { title: 'We start from your real life.', text: 'Your role, your meetings, your goals. I plan each lesson around them.' },
+    contact: { title: 'Your message comes to me.', text: 'You work with me directly. No call centre, no anonymous handovers.' },
+    price: { title: 'No surprises, I promise.', text: 'Clear scope and clear prices, agreed before we begin.' },
+  },
+
   about: {
     eyebrow: 'About Happy',
     title: 'Five-star standards,',
     titleAccent: 'for your business in Indonesia.',
     lede: 'Work With Happy was founded by Happy Gultom to give international professionals one trusted, capable person on the ground in Indonesia.',
-    photoAlt: 'Happy Gultom standing in a hotel lobby in a white blazer and dress',
+    photoAlt: 'Happy Gultom sitting on a white cube in a white blazer, smiling at you',
     story: {
       eyebrow: 'The story',
       paragraphs: [
@@ -480,6 +483,7 @@ export const en = {
       eyebrow: 'How I work',
       title: 'Three promises',
       titleAccent: 'to every client.',
+      photoAlt: 'Happy laughing and looking up',
       items: [
         { title: 'Discretion', text: 'Your information stays private. NDAs are welcome.' },
         { title: 'Clarity', text: 'Clear scope, clear prices and clear updates. No surprises.' },

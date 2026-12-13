@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { images, routes } from '../data/site'
+import { aboutPhotos, routes } from '../data/site'
 import { vReveal } from '../directives/reveal'
 import { useI18n } from '../i18n'
 import SectionHeading from '../components/ui/SectionHeading.vue'
@@ -17,10 +17,19 @@ const { t } = useI18n()
     :accent="t.about.titleAccent"
     :lede="t.about.lede"
     :crumbs="[{ label: t.common.home, to: routes.home }, { label: t.nav.about }]"
-    image="lobby"
-    :image-alt="t.about.photoAlt"
+    stage
   >
     <CtaButton intent="contact" />
+    <template #aside>
+      <img
+        class="hero-happy cutout"
+        :src="aboutPhotos.front.src"
+        :width="aboutPhotos.front.width"
+        :height="aboutPhotos.front.height"
+        :alt="t.about.photoAlt"
+        fetchpriority="high"
+      />
+    </template>
   </PageHero>
 
   <section class="section" aria-labelledby="story-title">
@@ -45,12 +54,9 @@ const { t } = useI18n()
     </div>
   </section>
 
-  <section class="section section--white" aria-labelledby="values-title">
+  <section class="section values-section" aria-labelledby="values-title">
     <div class="container values-grid">
-      <figure v-reveal class="photo values-photo">
-        <img :src="images.studio.src" :width="images.studio.width" :height="images.studio.height" alt="" loading="lazy" decoding="async" />
-      </figure>
-      <div>
+      <div class="values-copy">
         <SectionHeading id="values-title" :eyebrow="t.about.values.eyebrow" :title="t.about.values.title" :accent="t.about.values.titleAccent" />
         <ol class="values">
           <li v-for="(v, i) in t.about.values.items" :key="v.title" v-reveal="i * 80">
@@ -62,6 +68,18 @@ const { t } = useI18n()
           </li>
         </ol>
       </div>
+      <!-- Happy looks up and to the left, toward the promises -->
+      <div class="values-stage">
+        <img
+          class="cutout"
+          :src="aboutPhotos.lookUp.src"
+          :width="aboutPhotos.lookUp.width"
+          :height="aboutPhotos.lookUp.height"
+          :alt="t.about.values.photoAlt"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
   </section>
 
@@ -69,6 +87,7 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
+.hero-happy { width: auto; height: clamp(24rem, 46vw, 37rem); }
 .story { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: var(--space-6); align-items: start; }
 .story-text { display: grid; gap: 1.5rem; margin-top: 2rem; font-size: 1.15rem; line-height: 1.75; max-width: 40rem; }
 .story-text p:first-child { font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.3; }
@@ -79,8 +98,12 @@ const { t } = useI18n()
 .facts dl > div { padding: 1rem 0; border-top: 1px solid var(--line); }
 .facts dt { font-size: var(--fs-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
 .facts dd { margin: 0.25rem 0 0; font-weight: 500; }
-.values-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-6); align-items: center; }
-.values-photo { margin: 0; aspect-ratio: 1067 / 894; }
+.values-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-6); align-items: end; }
+/* Happy stands on the section's bottom edge */
+.values-section { padding-bottom: 0; background: var(--milk); border-top: 1px solid var(--line); }
+.values-copy { padding-bottom: var(--section); }
+.values-stage { display: grid; justify-items: center; }
+.values-stage img { width: auto; height: clamp(24rem, 42vw, 34rem); }
 .values { list-style: none; margin-top: var(--space-4); border-top: 1px solid var(--ink); }
 .values li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
 .values .num { font-size: 1.3rem; }
@@ -89,5 +112,6 @@ const { t } = useI18n()
 @media (max-width: 56rem) {
   .story, .values-grid { grid-template-columns: 1fr; }
   .facts { position: static; }
+  .values-copy { padding-bottom: 0; }
 }
 </style>

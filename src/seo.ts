@@ -2,7 +2,7 @@
 // Nitro renders it on the server and Nuxt keeps it in sync after locale/route changes.
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import { findArticle } from './data/articles'
-import { BRAND, contact, FOUNDER, images, offers, ogImage, routes, SITE_URL, type ServiceKey } from './data/site'
+import { aboutPhotos, BRAND, contact, FOUNDER, offers, ogImage, routes, SITE_URL, type ServiceKey } from './data/site'
 import type { Messages } from './i18n/en'
 
 type JsonLd = Record<string, unknown>
@@ -38,14 +38,14 @@ const organization = (t: Messages): JsonLd => ({
   sameAs: [contact.linkedin],
 })
 
-const person = (): JsonLd => ({
+const person = (image?: string): JsonLd => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': PERSON_ID,
   name: FOUNDER,
   jobTitle: 'Founder',
   worksFor: { '@id': ORG_ID },
-  image: abs(images.portrait.src),
+  ...(image ? { image: abs(image) } : {}),
   knowsLanguage: ['id', 'en'],
   homeLocation: { '@type': 'Place', name: `${contact.city}, ${contact.country}` },
   sameAs: [contact.linkedin],
@@ -119,7 +119,6 @@ export function headFor(route: RouteLocationNormalizedLoaded, t: Messages): Head
         ...base,
         title: title(s.seo.title),
         description: s.seo.description,
-        image: abs(images[key === 'va' ? 'lobby' : key === 'b2b' ? 'portrait' : 'seated'].src),
         jsonLd: [
           service(key, t),
           breadcrumbs([home, { name: t.common.services, path: routes.services }, { name: s.nav, path: routes[key] }]),
@@ -193,10 +192,9 @@ export function headFor(route: RouteLocationNormalizedLoaded, t: Messages): Head
         ...base,
         title: title(t.about.seo.title),
         description: t.about.seo.description,
-        image: abs(images.lobby.src),
         jsonLd: [
           { '@context': 'https://schema.org', '@type': 'AboutPage', url: abs(routes.about), mainEntity: { '@id': PERSON_ID } },
-          person(),
+          person(aboutPhotos.original),
           breadcrumbs([home, { name: t.nav.about, path: routes.about }]),
         ],
       }
