@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { articles, type Article } from '../data/articles'
+import { publishedArticles } from '../data/articles'
 import { heroBackground, routes, type ServiceKey } from '../data/site'
 import { vReveal } from '../directives/reveal'
 import { useI18n } from '../i18n'
@@ -16,14 +16,15 @@ import ServicePillar from '../components/sections/ServicePillar.vue'
 
 const { t } = useI18n()
 const pillars: ServiceKey[] = ['va', 'b2b', 'bahasa']
-const featured = [articles[0], articles[2], articles[3]].filter((article): article is Article => Boolean(article))
+const featured = publishedArticles().slice(0, 3)
 </script>
 
 <template>
   <!-- 01 Hero -->
   <section class="hero section--dark">
     <picture class="hero-bg" aria-hidden="true">
-      <source :srcset="heroBackground.avif" type="image/avif" />
+      <source :srcset="heroBackground.portrait" media="(max-width: 48rem)" type="image/avif" />
+      <source :srcset="heroBackground.avif" sizes="100vw" type="image/avif" />
       <img
         :src="heroBackground.jpg"
         :width="heroBackground.width"
@@ -59,6 +60,7 @@ const featured = [articles[0], articles[2], articles[3]].filter((article): artic
       <div class="intro-grid">
         <div class="intro-text">
           <p v-for="(p, i) in t.home.intro.paragraphs" :key="i" v-reveal="i * 80">{{ p }}</p>
+          <NuxtLink v-reveal="160" :to="routes.jakarta" class="link-arrow">{{ t.home.intro.link }} <AppIcon name="arrow-right" /></NuxtLink>
         </div>
         <ul class="intro-pillars">
           <li v-for="(p, i) in t.home.intro.pillars" :key="p.title" v-reveal="i * 90">
@@ -149,7 +151,7 @@ const featured = [articles[0], articles[2], articles[3]].filter((article): artic
   </section>
 
   <!-- 07 Insights -->
-  <section class="section" aria-labelledby="insights-title">
+  <section v-if="featured.length" class="section" aria-labelledby="insights-title">
     <div class="container">
       <div class="insights-head">
         <SectionHeading id="insights-title" :eyebrow="t.home.insights.eyebrow" :title="t.home.insights.title" :accent="t.home.insights.titleAccent" :lede="t.home.insights.lede" />
@@ -210,6 +212,7 @@ const featured = [articles[0], articles[2], articles[3]].filter((article): artic
 .intro { border-top: 1px solid var(--line); }
 .intro-statement { margin-top: 1.5rem; max-width: 22ch; }
 .intro-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-6); margin-top: var(--space-6); }
+.intro-text .link-arrow { justify-self: start; }
 .intro-text { display: grid; gap: 1.25rem; font-size: 1.05rem; color: var(--text-muted); }
 .intro-pillars { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
 .intro-pillars li { display: grid; gap: 0.6rem; align-content: start; padding-top: 1.25rem; border-top: 1px solid var(--ink); }

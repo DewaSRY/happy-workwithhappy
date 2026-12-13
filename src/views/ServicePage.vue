@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // One template for all three service pillars. Content comes from i18n `services[key]`.
 import { computed } from 'vue'
-import { articlesFor } from '../data/articles'
+import { publishedArticles } from '../data/articles'
 import { planNote } from '../composables/usePriceReveal'
 import { routes, serviceIntent, type ServiceKey } from '../data/site'
 import { vReveal } from '../directives/reveal'
@@ -22,7 +22,7 @@ const { t } = useI18n()
 
 const s = computed(() => t.value.services[props.service])
 const intent = computed(() => serviceIntent[props.service])
-const related = computed(() => articlesFor(props.service).slice(0, 3))
+const related = computed(() => publishedArticles(props.service).slice(0, 3))
 </script>
 
 <template>
@@ -62,7 +62,7 @@ const related = computed(() => articlesFor(props.service).slice(0, 3))
   <!-- Scope -->
   <section class="section section--white" aria-labelledby="scope-title">
     <div class="container">
-      <SectionHeading id="scope-title" :eyebrow="t.common.included" :title="s.nav" />
+      <SectionHeading id="scope-title" :eyebrow="t.common.included" :title="s.scopeTitle" />
       <ul class="scope">
         <li v-for="(item, i) in s.scope" :key="item.title" v-reveal="i * 60">
           <AppIcon name="check" class="scope-icon" />
@@ -70,6 +70,7 @@ const related = computed(() => articlesFor(props.service).slice(0, 3))
           <p>{{ item.text }}</p>
         </li>
       </ul>
+      <NuxtLink v-if="service === 'va'" :to="routes.jakarta" class="link-arrow scope-more">{{ t.jakarta.linkFromVa }} <AppIcon name="arrow-right" /></NuxtLink>
     </div>
   </section>
 
@@ -106,7 +107,7 @@ const related = computed(() => articlesFor(props.service).slice(0, 3))
   <!-- FAQ -->
   <section class="section section--white" aria-labelledby="faq-title">
     <div class="container faq-grid">
-      <SectionHeading id="faq-title" :eyebrow="t.common.faq" :title="s.nav" />
+      <SectionHeading id="faq-title" :eyebrow="t.common.faq" :title="s.faqTitle" />
       <FaqList :items="s.faq" />
     </div>
   </section>
@@ -121,7 +122,7 @@ const related = computed(() => articlesFor(props.service).slice(0, 3))
     </div>
   </section>
 
-  <CtaBand :title="s.title" :accent="s.titleAccent" :text="s.summary" :intent="intent" />
+  <CtaBand :title="s.closing.title" :accent="s.closing.accent" :text="s.closing.text" :intent="intent" />
 </template>
 
 <style scoped>
@@ -136,6 +137,7 @@ const related = computed(() => articlesFor(props.service).slice(0, 3))
 
 .scope { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1px; margin-top: var(--space-5); background: var(--line); border: 1px solid var(--line); }
 .scope li { display: grid; gap: 0.6rem; align-content: start; padding: 2rem; background: var(--white); }
+.scope-more { margin-top: 2rem; }
 .scope-icon { font-size: 1.25rem; color: var(--mocha); }
 .scope h3 { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; }
 .scope p { font-size: var(--fs-small); color: var(--text-muted); }

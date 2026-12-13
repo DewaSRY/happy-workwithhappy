@@ -4,7 +4,7 @@ import { routes } from '../../data/site'
 import { useI18n } from '../../i18n'
 import AppIcon from './AppIcon.vue'
 
-defineProps<{ article: Article; index?: number }>()
+defineProps<{ article: Article; headingLevel?: 'h2' | 'h3' }>()
 const { t } = useI18n()
 </script>
 
@@ -14,9 +14,9 @@ const { t } = useI18n()
       <span class="label">{{ article.category }}</span>
       <span v-if="!article.published" class="status">{{ t.common.inPreparation }}</span>
     </div>
-    <h3>
+    <component :is="headingLevel ?? 'h3'" class="card-title">
       <NuxtLink :to="`${routes.insights}/${article.slug}`" class="card-link">{{ article.title }}</NuxtLink>
-    </h3>
+    </component>
     <p>{{ article.description }}</p>
     <span class="card-more" aria-hidden="true">{{ t.common.readMore }} <AppIcon name="arrow-right" /></span>
   </article>
@@ -36,7 +36,7 @@ const { t } = useI18n()
 .card:hover { border-color: var(--ink); transform: translateY(-3px); }
 .card-meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--mocha); }
 .status { font-size: var(--fs-label); color: var(--text-muted); }
-h3 { font-size: 1.4rem; line-height: 1.2; }
+.card-title { font-size: 1.4rem; line-height: 1.2; }
 .card-link { text-decoration: none; }
 .card-link::after { content: ''; position: absolute; inset: 0; }
 .card-link:focus-visible { outline: none; }

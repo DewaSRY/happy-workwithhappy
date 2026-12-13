@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
         <BrandMark :inverse="overHero" />
       </NuxtLink>
 
-      <nav class="nav" :aria-label="t.common.home">
+      <nav class="nav" :aria-label="t.nav.main">
         <ul class="nav-list">
           <li class="has-menu" @mouseenter="openMenu = 'services'" @mouseleave="openMenu = null">
             <button
@@ -84,6 +84,12 @@ onBeforeUnmount(() => {
                   <NuxtLink :to="l.to" class="menu-link">
                     <span class="num">{{ l.num }}</span>
                     <span><strong>{{ l.label }}</strong><small>{{ l.desc }}</small></span>
+                  </NuxtLink>
+                </li>
+                <li>
+                  <NuxtLink :to="routes.jakarta" class="menu-link">
+                    <span class="num"><AppIcon name="map-pin" /></span>
+                    <span><strong>{{ t.jakarta.nav }}</strong><small>{{ t.jakarta.navDesc }}</small></span>
                   </NuxtLink>
                 </li>
               </ul>
@@ -153,6 +159,9 @@ onBeforeUnmount(() => {
         <p class="label mobile-label">{{ t.nav.services }}</p>
         <NuxtLink v-for="l in serviceLinks" :key="l.to" :to="l.to" class="mobile-link">
           <span class="num">{{ l.num }}</span> {{ l.label }}
+        </NuxtLink>
+        <NuxtLink :to="routes.jakarta" class="mobile-link">
+          <span class="num"><AppIcon name="map-pin" /></span> {{ t.jakarta.nav }}
         </NuxtLink>
         <p class="label mobile-label">{{ t.nav.resources }}</p>
         <NuxtLink v-for="l in resourceLinks" :key="l.to" :to="l.to" class="mobile-link">{{ l.label }}</NuxtLink>

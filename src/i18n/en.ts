@@ -15,10 +15,13 @@ type Service = {
   problems: string[]
   outcome: string
   scope: { title: string; text: string }[]
+  scopeTitle: string
   cardScope: string[]
   pricing: { title: string; note: string; plans: Plan[]; terms: string[] }
   upsell: { eyebrow: string; title: string; text: string; link?: string }
+  faqTitle: string
   faq: { q: string; a: string }[]
+  closing: { title: string; accent: string; text: string }
   seo: { title: string; description: string }
 }
 
@@ -29,7 +32,7 @@ const va: Service = {
   title: 'Your executive office in Jakarta,',
   titleAccent: 'without opening one.',
   summary:
-    'Inbox, calendar, research, vendors and visits — handled by one trusted person on the ground in Jakarta, working while Europe sleeps.',
+    'An executive assistant based in Jakarta for your inbox, calendar, research, vendors and visits. You work with one person, and that person is Happy.',
   audience: ['Foreign founders and CEOs', 'Regional directors', 'Executives who travel to Indonesia'],
   problems: [
     'Your inbox and calendar span three time zones and never quite catch up.',
@@ -46,6 +49,7 @@ const va: Service = {
     { title: 'Jakarta vendor coordination', text: 'Quotes, bookings, follow-ups and confirmations with local vendors, in Indonesian.' },
     { title: 'Executive visit & travel', text: 'Flights, hotels, drivers, meeting venues and a day-by-day plan for your time in Indonesia.' },
   ],
+  scopeTitle: 'What your executive assistant can take on',
   cardScope: ['Inbox & calendar management', 'Jakarta vendor coordination', 'Executive visit & travel planning'],
   pricing: {
     title: 'Clear packages. No lock-in.',
@@ -62,12 +66,14 @@ const va: Service = {
     title: 'Keep the momentum with a monthly retainer.',
     text: 'Most of the setup work — learning your tools, contacts and preferences — happens in the trial. A retainer keeps that knowledge working for you every week.',
   },
+  faqTitle: 'Before you hire an executive assistant in Jakarta',
   faq: [
-    { q: 'How does the time difference work?', a: 'Jakarta (WIB, UTC+7) is five to six hours ahead of Central Europe. Much of your routine work is done before your morning starts, and there is a shared window for calls in your morning.' },
+    { q: 'How does the time difference work?', a: 'Jakarta (WIB, UTC+7) is five to six hours ahead of Central Europe. Much of your routine work is done before your morning starts, and there is a shared window for calls in your morning. Singapore is one hour ahead of Jakarta and Sydney three to four, so calls fit into the same working day.' },
     { q: 'Which tools do you use?', a: 'Yours. Gmail, Outlook, Google Workspace, Microsoft 365, Notion, Slack and WhatsApp are all fine. We agree on access and permissions before starting.' },
     { q: 'How is my information protected?', a: 'Your emails, files and contacts stay private. An NDA can be signed before any work begins.' },
     { q: 'What happens to unused hours?', a: 'We agree on this when you start. The aim is simple: you pay for support you actually use.' },
   ],
+  closing: { title: 'Tell me what is', accent: 'on your plate.', text: 'In 15 minutes we can work out what to hand over first, and whether I am the right person for it.' },
   seo: {
     title: 'Executive Virtual Assistant in Jakarta',
     description:
@@ -99,6 +105,7 @@ const b2b: Service = {
     { title: 'Meeting setup', text: 'Calls and in-person meetings confirmed, briefed and added to your calendar.' },
     { title: 'Market-entry validation', text: 'Honest feedback from the market on your offer, pricing and fit.' },
   ],
+  scopeTitle: 'What market-entry support includes',
   cardScope: ['Stakeholder mapping', 'Bilingual outreach & follow-up', 'Meeting setup'],
   pricing: {
     title: 'Start with a sprint. Scale with a retainer.',
@@ -115,15 +122,17 @@ const b2b: Service = {
     text: 'The same structure behind our outreach — an editable playbook and a pipeline tracker — ready for your team.',
     link: 'See the Template Vault',
   },
+  faqTitle: 'Before you start selling in Indonesia',
   faq: [
     { q: 'Which industries do you work with?', a: 'B2B companies selling into Indonesia, including hospitality technology. If your buyers are businesses in Indonesia, a short call will show quickly whether there is a fit.' },
     { q: 'Do you guarantee meetings or sales?', a: 'No honest partner can. What you get is careful targeting, outreach in the right language and tone, persistent follow-up and clear weekly reporting.' },
     { q: 'Who speaks for my company?', a: 'We agree on the messaging and how your company is introduced before any outreach starts. Nothing goes out in your name without your approval.' },
   ],
+  closing: { title: 'Tell me what you sell,', accent: 'and to whom.', text: 'A short call is enough to see whether your buyers are here and how best to reach them.' },
   seo: {
     title: 'B2B Sales & Market-Entry Support in Indonesia',
     description:
-      'Stakeholder mapping, bilingual English/Indonesian outreach and meeting setup for foreign companies entering Indonesia. Start with a 72-Hour Validation Sprint.',
+      'Stakeholder mapping, bilingual English/Indonesian outreach and meeting setup for foreign companies entering Indonesia. Start with a 72-hour sprint.',
   },
 }
 
@@ -150,6 +159,7 @@ const bahasa: Service = {
     { title: 'Flexible schedules', text: 'Times that work for European and Asian calendars.' },
     { title: 'Workplace etiquette coaching', text: 'Hierarchy, forms of address and polite negotiation — the culture behind the language.' },
   ],
+  scopeTitle: 'What the lessons include',
   cardScope: ['One-to-one online sessions', 'Business & negotiation language', 'Workplace etiquette coaching'],
   pricing: {
     title: 'Simple hourly pricing.',
@@ -165,13 +175,15 @@ const bahasa: Service = {
     title: 'Corporate Expat Onboarding Bundle.',
     text: 'Language sessions and etiquette coaching for directors and managers moving to Indonesia, planned around their first months. Ask for a proposal.',
   },
+  faqTitle: 'Before your first lesson',
   faq: [
     { q: 'I am a complete beginner. Is that fine?', a: 'Yes. Lessons start from where you are and focus on what you need first for work and daily life.' },
     { q: 'When do I pay?', a: 'Payment is made three days before each session. This keeps your time slot reserved.' },
     { q: 'Can my company pay for lessons for our team?', a: 'Yes. Corporate sessions and the Expat Onboarding Bundle can be invoiced to your company.' },
   ],
+  closing: { title: 'Start with one lesson,', accent: 'and see how it feels.', text: 'Tell me about your work and your level, even if that level is zero. We will plan from there.' },
   seo: {
-    title: 'Bahasa Indonesia Tutoring for Business',
+    title: 'Business Indonesian Lessons for Expats',
     description:
       'Online Bahasa Indonesia lessons for expat directors and business travellers: meetings, negotiation and workplace etiquette.',
   },
@@ -180,8 +192,11 @@ const bahasa: Service = {
 export const en = {
   meta: {
     siteName: 'Work With Happy',
-    homeTitle: 'Work With Happy — Your Trusted Partner for Doing Business in Indonesia',
+    homeTitle: 'Executive Assistant & Jakarta Local Support | Work With Happy',
     description:
+      'Navigate Jakarta and Indonesia with confidence. Get trusted executive assistance, local coordination and personal support from Happy Gultom.',
+    /** Describes the business as a whole, in structured data. */
+    organization:
       'Executive virtual assistance, B2B market-entry support and Bahasa Indonesia tutoring from Jakarta. Helping international professionals navigate Indonesia with confidence.',
   },
 
@@ -243,6 +258,7 @@ export const en = {
   },
 
   nav: {
+    main: 'Main',
     homeLabel: 'Work With Happy — home',
     services: 'Services',
     servicesOverview: 'All services',
@@ -264,8 +280,8 @@ export const en = {
   },
 
   footer: {
-    tagline: 'Your trusted Indonesian partner for doing business in Indonesia.',
-    bridge: 'Jakarta · Europe · Southeast Asia',
+    tagline: 'Your trusted assistant and local partner in Indonesia.',
+    bridge: 'Jakarta · Europe · Asia-Pacific',
     explore: 'Explore',
     connect: 'Connect',
     based: 'Based in Jakarta, Indonesia (WIB, UTC+7)',
@@ -274,10 +290,10 @@ export const en = {
 
   home: {
     hero: {
-      eyebrow: 'Jakarta · Europe · Southeast Asia',
-      title: 'Your trusted partner for doing business',
+      eyebrow: 'Executive assistance & Jakarta local support',
+      title: 'Your trusted assistant and local partner',
       titleAccent: 'in Indonesia.',
-      text: 'From executive operations and local business development to Indonesian language coaching, we help international professionals navigate Indonesia with confidence.',
+      text: 'Happy helps international executives and founders work in Jakarta with confidence: calendars, vendors, visits, and the local customs nobody explains.',
       caption: 'Happy Gultom, Founder',
       clockLabel: 'Working across time zones',
     },
@@ -286,12 +302,13 @@ export const en = {
       statement: 'Indonesia rewards people who arrive',
       statementAccent: 'prepared, patient and well connected.',
       paragraphs: [
-        'Indonesia is one of the most promising markets in Southeast Asia. It is also a place where relationships, language and local detail decide how fast things move.',
-        'Work With Happy is a bridge between Europe and Southeast Asia. We give international professionals a trusted person on the ground in Jakarta — someone who understands both how you work and how Indonesia works.',
+        'If you are new to Jakarta, small things take longer than they should. A vendor goes quiet. A “yes” turns out to mean “maybe”. Nobody tells you who to ask.',
+        'You do not have to work it all out alone. Happy is one reliable person in Jakarta who understands how you work and how Indonesia works, and who you can ask about either.',
       ],
+      link: 'How local support in Jakarta works',
       pillars: [
         { title: 'Language', text: 'Native Indonesian, fluent English. Nothing lost between the two.' },
-        { title: 'Time', text: 'Jakarta works while Europe sleeps. Your morning starts with progress.' },
+        { title: 'Time', text: 'Jakarta starts its day before Europe, and shares working hours with Singapore and Australia.' },
         { title: 'Culture', text: 'Local etiquette and relationships, handled with care.' },
       ],
     },
@@ -308,7 +325,7 @@ export const en = {
       items: [
         { title: 'Indonesia-based expertise', text: 'On the ground in Jakarta, with first-hand knowledge of how local business really works.' },
         { title: 'Bilingual communication', text: 'Clear English for you, natural Indonesian for your partners, vendors and teams.' },
-        { title: 'European & Asian hours', text: 'Work moves forward overnight, with a shared window for calls in your morning.' },
+        { title: 'Hours that fit yours', text: 'Work moves forward before Europe wakes up, and within the same day for Singapore and Australia.' },
         { title: 'Cultural fluency', text: 'Hierarchy, tone and timing handled correctly — so trust builds faster.' },
         { title: 'Personal, accountable support', text: 'You work directly with Happy. No call centre, no anonymous handovers.' },
       ],
@@ -338,8 +355,8 @@ export const en = {
       lede: 'Clear, experience-based guides on operations, market entry, culture and language.',
     },
     final: {
-      title: 'Let’s make doing business',
-      titleAccent: 'in Indonesia easier.',
+      title: 'Let’s make Jakarta',
+      titleAccent: 'easier.',
       text: 'A short, no-obligation call is the best way to start. Tell me what you need, and I will tell you honestly how I can help.',
     },
   },
@@ -349,6 +366,15 @@ export const en = {
     title: 'Support for every stage of',
     titleAccent: 'your work in Indonesia.',
     lede: 'Run your operations, grow your network and speak the language. Three focused services, delivered personally from Jakarta.',
+    seo: {
+      title: 'Services for Executives in Indonesia',
+      description:
+        'Executive assistance, Jakarta local support, B2B market entry and business Indonesian lessons, delivered personally by Happy Gultom in Jakarta.',
+    },
+    jakarta: {
+      title: 'Mainly need someone on the ground?',
+      text: 'Vendors, visits and everyday practical matters in Jakarta are part of executive support. See what that looks like day to day.',
+    },
     process: {
       eyebrow: 'How we start',
       title: 'A clear start,',
@@ -366,6 +392,59 @@ export const en = {
   },
 
   services: { va, b2b, bahasa },
+
+  // The on-the-ground side of executive support. Same packages and prices as `services.va`.
+  jakarta: {
+    nav: 'Jakarta Local Support',
+    navDesc: 'Vendors, visits & practical help',
+    eyebrow: 'Jakarta local support',
+    title: 'Someone in Jakarta',
+    titleAccent: 'you can ask.',
+    lede: 'Local support for foreign executives, founders and business travellers. Happy deals with vendors, prepares your visits and explains how things work here, in clear English.',
+    audience: ['Foreign founders', 'Regional directors', 'Executives relocating to Jakarta', 'Business travellers'],
+    linkFromVa: 'More about local support in Jakarta',
+    situations: {
+      title: 'When Jakarta gets complicated',
+      lede: 'You may recognise a few of these.',
+      items: [
+        { when: 'A vendor has stopped replying to your emails.', then: 'Happy follows up in Indonesian, through the channel the vendor actually uses, and tells you plainly where things stand.' },
+        { when: 'You land on Monday with four meetings across the city.', then: 'Your hotel, driver and venues are arranged around the meetings, with Jakarta traffic in mind. You receive a plan for each day.' },
+        { when: 'You have three quotes and no idea which is reasonable.', then: 'You get the quotes compared on one page in English, with the questions worth asking before you choose.' },
+        { when: 'Someone said yes, but nothing is happening.', then: 'Happy can help you read the answer, and suggest a polite way to find out what is really going on.' },
+      ],
+    },
+    scope: {
+      title: 'What Happy can do for you locally',
+      items: [
+        'Contact, brief and follow up with Jakarta vendors, in Indonesian',
+        'Collect quotes and compare them in English',
+        'Plan your visits: flights, hotels, drivers, venues and a daily schedule',
+        'Research suppliers, venues and local services',
+        'Explain local customs, forms of address and business etiquette',
+      ],
+    },
+    limits: {
+      title: 'What needs a specialist',
+      text: 'Legal, tax, immigration and visa advice is not part of this service. Those questions belong with a licensed professional.',
+    },
+    booking: {
+      title: 'Booked as part of executive support',
+      text: 'Local support uses the same hours and packages as the executive assistant service. Start with the Trial Pack, and use it on one visit or one stubborn vendor.',
+      link: 'See the executive assistant service',
+    },
+    faqTitle: 'Before you get in touch',
+    faq: [
+      { q: 'Do I need to live in Jakarta?', a: 'No. Local support works whether you live here, visit regularly or manage things from abroad.' },
+      { q: 'Can you help me relocate to Jakarta?', a: 'Happy can help with research, vendors and practical questions around your move. Visas, work permits and shipping need a specialist company.' },
+      { q: 'Can I also hand over my inbox and calendar?', a: 'Yes. It is the same service and the same person, so you can use your hours for both.' },
+    ],
+    closing: { title: 'Let’s make Jakarta', accent: 'easier.', text: 'Tell me what you are trying to get done. I will tell you honestly whether I can help.' },
+    seo: {
+      title: 'Jakarta Local Support for Executives',
+      description:
+        'A trusted local assistant in Jakarta for foreign executives and business travellers: vendors, visits, quotes and clear answers about how things work.',
+    },
+  },
 
   vaMorning: {
     eyebrow: 'What it looks like',
@@ -398,9 +477,9 @@ export const en = {
     audience: ['International B2B sales teams', 'Founders doing their own outreach', 'Expansion and partnership managers'],
     insideTitle: 'What you receive',
     inside: [
-      { count: '7', title: 'Module Word playbook', text: 'An editable playbook in seven modules, ready to adapt to your product, market and voice.', format: '.docx' },
-      { count: '4', title: 'Animated visual assets', text: 'Four animated visuals to make your outreach and presentations stand out.', format: 'Visual files' },
-      { count: '4', title: 'Tab Excel pipeline tracker', text: 'A four-tab tracker to follow every contact from first message to meeting.', format: '.xlsx' },
+      { count: '7', title: 'Playbook modules in Word', text: 'An editable playbook in seven modules, ready to adapt to your product, market and voice.', format: '.docx' },
+      { count: '4', title: 'Animated visuals', text: 'Four animated visuals to make your outreach and presentations stand out.', format: 'Visual files' },
+      { count: '4', title: 'Tracker tabs in Excel', text: 'A four-tab tracker to follow every contact from first message to meeting.', format: '.xlsx' },
     ],
     valueTitle: 'Why it helps',
     value: [
@@ -419,7 +498,7 @@ export const en = {
       { q: 'Is it only for Indonesia?', a: 'No. The structure works for any B2B outreach. It is shaped by experience in Indonesian and Southeast Asian markets.' },
     ],
     seo: {
-      title: 'B2B Outreach Template Vault — Playbook & Pipeline Tracker',
+      title: 'B2B Outreach Template Vault',
       description:
         'An editable B2B outreach system: a seven-module Word playbook, four animated visual assets and a four-tab Excel pipeline tracker.',
     },
@@ -432,7 +511,7 @@ export const en = {
     lede: 'Practical guides for founders, executives and market-entry teams. New guides are being prepared — each one links to the service that puts it into practice.',
     all: 'All topics',
     seo: {
-      title: 'Insights — Doing Business in Indonesia',
+      title: 'Doing Business in Indonesia: Guides',
       description:
         'Practical guides on operations, market entry, business etiquette and Bahasa Indonesia for international professionals working with Indonesia.',
     },
@@ -450,6 +529,7 @@ export const en = {
   // Short first-person notes signed by Happy. They restate commitments made elsewhere on the site.
   notes: {
     va: { title: 'What you share stays with me.', text: 'Your emails, files and contacts stay private. If you would like an NDA, we sign it before any work begins.' },
+    jakarta: { title: 'No question is too small.', text: 'If something here puzzles you, ask me. It is usually simple once someone explains it.' },
     b2b: { title: 'You will always know where we stand.', text: 'Clear scope, clear prices and clear updates. No surprises.' },
     bahasa: { title: 'We start from your real life.', text: 'Your role, your meetings, your goals. I plan each lesson around them.' },
     contact: { title: 'Your message comes to me.', text: 'You work with me directly. No call centre, no anonymous handovers.' },
@@ -468,6 +548,7 @@ export const en = {
         'For 13 years, I worked in sales at five-star hotels. My guests included government and embassy delegations — people for whom every detail matters and nothing can be late.',
         'That work taught me what international professionals need when they come to Indonesia: someone who understands their standards, speaks their language, and knows how things really get done locally.',
         'Work With Happy brings that experience to founders, executives and teams working with Indonesia — through executive support, market-entry work and language coaching.',
+        'A new country raises a lot of small questions: who to call, what to wear, what that silence meant. You can ask me those too.',
       ],
     },
     facts: {
@@ -491,9 +572,9 @@ export const en = {
       ],
     },
     seo: {
-      title: 'About Happy Gultom — Founder of Work With Happy',
+      title: 'About Happy Gultom',
       description:
-        'Happy Gultom spent 13 years in five-star hotel sales. Today she helps international professionals do business in Indonesia from Jakarta.',
+        'Meet Happy Gultom, founder of Work With Happy. Her story, how she works, and what international executives can expect from her in Jakarta.',
     },
   },
 
@@ -529,7 +610,7 @@ export const en = {
       from: 'From',
     },
     seo: {
-      title: 'Contact Happy Gultom — Work With Happy',
+      title: 'Contact Happy in Jakarta',
       description:
         'Book a discovery call, a market-entry call or a trial Bahasa Indonesia session. Reply within 24 hours, from Jakarta.',
     },

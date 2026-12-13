@@ -29,7 +29,7 @@ const shown = computed(() => (active.value ? articles.filter((a) => a.category =
         <button v-for="c in categories" :key="c" type="button" class="chip" :aria-pressed="active === c" @click="active = c">{{ c }}</button>
       </div>
       <div class="grid">
-        <ArticleCard v-for="a in shown" :key="a.slug" :article="a" />
+        <ArticleCard v-for="a in shown" :key="a.slug" :article="a" heading-level="h2" />
       </div>
     </div>
   </section>

@@ -7,8 +7,9 @@
     "dev": "nuxt dev",
     "build": "nuxt typecheck && nuxt build",
     "preview": "wrangler pages dev dist",
-    "deploy": "wrangler pages deploy dist --project-name=work-withhappy",
-    "icons": "node scripts/build-icons.mjs"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=work-withhappy",
+    "icons": "node scripts/build-icons.mjs",
+    "hero": "node scripts/build-hero.mjs"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.158",

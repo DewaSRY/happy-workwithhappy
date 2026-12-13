@@ -10,7 +10,7 @@ const va: Service = {
   title: 'Kantor eksekutif Anda di Jakarta,',
   titleAccent: 'tanpa harus membukanya.',
   summary:
-    'Email, kalender, riset, vendor, dan kunjungan — diurus oleh satu orang tepercaya di Jakarta, yang bekerja saat Eropa masih tidur.',
+    'Asisten eksekutif di Jakarta untuk email, kalender, riset, vendor, dan kunjungan Anda. Anda bekerja dengan satu orang, yaitu Happy.',
   audience: ['Pendiri dan CEO asing', 'Direktur regional', 'Eksekutif yang sering ke Indonesia'],
   problems: [
     'Email dan kalender Anda tersebar di tiga zona waktu dan tidak pernah benar-benar beres.',
@@ -27,6 +27,7 @@ const va: Service = {
     { title: 'Koordinasi vendor Jakarta', text: 'Penawaran, pemesanan, tindak lanjut, dan konfirmasi dengan vendor lokal, dalam bahasa Indonesia.' },
     { title: 'Kunjungan & perjalanan eksekutif', text: 'Tiket, hotel, sopir, tempat rapat, dan rencana harian selama Anda di Indonesia.' },
   ],
+  scopeTitle: 'Yang bisa ditangani asisten eksekutif Anda',
   cardScope: ['Pengelolaan email & kalender', 'Koordinasi vendor Jakarta', 'Perencanaan kunjungan eksekutif'],
   pricing: {
     title: 'Paket yang jelas. Tanpa ikatan.',
@@ -43,12 +44,14 @@ const va: Service = {
     title: 'Lanjutkan dengan retainer bulanan.',
     text: 'Sebagian besar persiapan — mempelajari alat, kontak, dan preferensi Anda — terjadi selama uji coba. Retainer menjaga pengetahuan itu tetap bekerja untuk Anda setiap minggu.',
   },
+  faqTitle: 'Sebelum memilih asisten eksekutif di Jakarta',
   faq: [
-    { q: 'Bagaimana dengan perbedaan waktu?', a: 'Jakarta (WIB, UTC+7) lima sampai enam jam lebih awal dari Eropa Tengah. Banyak pekerjaan rutin sudah selesai sebelum pagi Anda dimulai, dan tetap ada waktu bersama untuk panggilan di pagi hari Anda.' },
+    { q: 'Bagaimana dengan perbedaan waktu?', a: 'Jakarta (WIB, UTC+7) lima sampai enam jam lebih awal dari Eropa Tengah. Banyak pekerjaan rutin sudah selesai sebelum pagi Anda dimulai, dan tetap ada waktu bersama untuk panggilan di pagi hari Anda. Singapura satu jam lebih awal dari Jakarta dan Sydney tiga sampai empat jam, jadi panggilan tetap bisa dilakukan di hari kerja yang sama.' },
     { q: 'Alat apa yang digunakan?', a: 'Alat Anda. Gmail, Outlook, Google Workspace, Microsoft 365, Notion, Slack, dan WhatsApp semuanya bisa. Akses dan izin disepakati sebelum mulai.' },
     { q: 'Bagaimana informasi saya dilindungi?', a: 'Email, file, dan kontak Anda tetap rahasia. NDA dapat ditandatangani sebelum pekerjaan dimulai.' },
     { q: 'Bagaimana dengan jam yang tidak terpakai?', a: 'Hal ini disepakati di awal. Tujuannya sederhana: Anda membayar dukungan yang benar-benar Anda gunakan.' },
   ],
+  closing: { title: 'Ceritakan apa yang', accent: 'sedang Anda tangani.', text: 'Dalam 15 menit kita bisa menentukan apa yang sebaiknya diserahkan lebih dulu, dan apakah saya orang yang tepat.' },
   seo: {
     title: 'Asisten Virtual Eksekutif di Jakarta',
     description:
@@ -80,6 +83,7 @@ const b2b: Service = {
     { title: 'Pengaturan rapat', text: 'Panggilan dan pertemuan langsung dikonfirmasi, disiapkan, dan dimasukkan ke kalender Anda.' },
     { title: 'Validasi masuk pasar', text: 'Masukan jujur dari pasar tentang penawaran, harga, dan kecocokan Anda.' },
   ],
+  scopeTitle: 'Yang termasuk dalam dukungan masuk pasar',
   cardScope: ['Pemetaan pemangku kepentingan', 'Outreach & tindak lanjut dua bahasa', 'Pengaturan rapat'],
   pricing: {
     title: 'Mulai dengan sprint. Berkembang dengan retainer.',
@@ -96,15 +100,17 @@ const b2b: Service = {
     text: 'Struktur yang sama di balik outreach kami — playbook yang dapat diedit dan pelacak pipeline — siap untuk tim Anda.',
     link: 'Lihat Template Vault',
   },
+  faqTitle: 'Sebelum mulai menjual di Indonesia',
   faq: [
     { q: 'Industri apa yang dilayani?', a: 'Perusahaan B2B yang menjual ke Indonesia, termasuk teknologi perhotelan. Jika pembeli Anda adalah bisnis di Indonesia, panggilan singkat akan segera menunjukkan apakah ada kecocokan.' },
     { q: 'Apakah rapat atau penjualan dijamin?', a: 'Tidak ada mitra jujur yang bisa menjaminnya. Yang Anda dapatkan adalah target yang cermat, outreach dengan bahasa dan nada yang tepat, tindak lanjut yang konsisten, dan laporan mingguan yang jelas.' },
     { q: 'Siapa yang berbicara atas nama perusahaan saya?', a: 'Pesan dan cara memperkenalkan perusahaan Anda disepakati sebelum outreach dimulai. Tidak ada yang dikirim atas nama Anda tanpa persetujuan Anda.' },
   ],
+  closing: { title: 'Ceritakan apa yang Anda jual,', accent: 'dan kepada siapa.', text: 'Panggilan singkat cukup untuk melihat apakah pembeli Anda ada di sini dan cara terbaik menjangkau mereka.' },
   seo: {
     title: 'Dukungan Penjualan B2B & Masuk Pasar Indonesia',
     description:
-      'Pemetaan pemangku kepentingan, outreach dua bahasa Inggris/Indonesia, dan pengaturan rapat untuk perusahaan asing yang memasuki Indonesia. Mulai dengan Sprint Validasi 72 Jam.',
+      'Pemetaan pemangku kepentingan, outreach dua bahasa Inggris/Indonesia, dan pengaturan rapat untuk perusahaan asing yang memasuki Indonesia. Mulai dengan sprint 72 jam.',
   },
 }
 
@@ -131,6 +137,7 @@ const bahasa: Service = {
     { title: 'Jadwal fleksibel', text: 'Waktu yang cocok untuk kalender Eropa dan Asia.' },
     { title: 'Pelatihan etika kerja', text: 'Hierarki, sapaan, dan negosiasi yang sopan — budaya di balik bahasa.' },
   ],
+  scopeTitle: 'Yang termasuk dalam les',
   cardScope: ['Sesi online privat', 'Bahasa bisnis & negosiasi', 'Pelatihan etika kerja'],
   pricing: {
     title: 'Harga per jam yang sederhana.',
@@ -146,13 +153,15 @@ const bahasa: Service = {
     title: 'Corporate Expat Onboarding Bundle.',
     text: 'Sesi bahasa dan pelatihan etika untuk direktur dan manajer yang pindah ke Indonesia, direncanakan untuk bulan-bulan pertama mereka. Minta proposal.',
   },
+  faqTitle: 'Sebelum pelajaran pertama Anda',
   faq: [
     { q: 'Saya benar-benar pemula. Apakah tidak apa-apa?', a: 'Tentu. Pelajaran dimulai dari kemampuan Anda saat ini dan fokus pada apa yang paling Anda butuhkan untuk kerja dan kehidupan sehari-hari.' },
     { q: 'Kapan saya membayar?', a: 'Pembayaran dilakukan tiga hari sebelum setiap sesi, agar jadwal Anda tetap terjamin.' },
     { q: 'Bisakah perusahaan membayar les untuk tim kami?', a: 'Bisa. Sesi korporat dan Expat Onboarding Bundle dapat ditagihkan ke perusahaan Anda.' },
   ],
+  closing: { title: 'Mulai dengan satu pelajaran,', accent: 'dan rasakan sendiri.', text: 'Ceritakan pekerjaan dan kemampuan Anda, meskipun masih nol. Kita susun rencananya dari sana.' },
   seo: {
-    title: 'Les Bahasa Indonesia untuk Bisnis',
+    title: 'Les Bahasa Indonesia Bisnis untuk Ekspatriat',
     description:
       'Les Bahasa Indonesia online untuk direktur ekspatriat dan pelaku perjalanan bisnis: rapat, negosiasi, dan etika kerja.',
   },
@@ -161,8 +170,10 @@ const bahasa: Service = {
 export const id: Messages = {
   meta: {
     siteName: 'Work With Happy',
-    homeTitle: 'Work With Happy — Mitra Tepercaya untuk Berbisnis di Indonesia',
+    homeTitle: 'Asisten Eksekutif & Dukungan Lokal Jakarta | Work With Happy',
     description:
+      'Jalani Jakarta dan Indonesia dengan percaya diri. Bantuan eksekutif tepercaya, koordinasi lokal, dan dukungan pribadi dari Happy Gultom.',
+    organization:
       'Asisten virtual eksekutif, dukungan masuk pasar B2B, dan les Bahasa Indonesia dari Jakarta. Membantu profesional internasional menjalankan bisnis di Indonesia dengan percaya diri.',
   },
 
@@ -221,6 +232,7 @@ export const id: Messages = {
   },
 
   nav: {
+    main: 'Utama',
     homeLabel: 'Work With Happy — beranda',
     services: 'Layanan',
     servicesOverview: 'Semua layanan',
@@ -242,8 +254,8 @@ export const id: Messages = {
   },
 
   footer: {
-    tagline: 'Mitra Indonesia tepercaya Anda untuk berbisnis di Indonesia.',
-    bridge: 'Jakarta · Eropa · Asia Tenggara',
+    tagline: 'Asisten dan mitra lokal tepercaya Anda di Indonesia.',
+    bridge: 'Jakarta · Eropa · Asia Pasifik',
     explore: 'Jelajahi',
     connect: 'Terhubung',
     based: 'Berbasis di Jakarta, Indonesia (WIB, UTC+7)',
@@ -252,10 +264,10 @@ export const id: Messages = {
 
   home: {
     hero: {
-      eyebrow: 'Jakarta · Eropa · Asia Tenggara',
-      title: 'Mitra tepercaya Anda untuk berbisnis',
+      eyebrow: 'Bantuan eksekutif & dukungan lokal Jakarta',
+      title: 'Asisten dan mitra lokal tepercaya Anda',
       titleAccent: 'di Indonesia.',
-      text: 'Dari operasional eksekutif dan pengembangan bisnis lokal hingga pelatihan bahasa Indonesia, kami membantu profesional internasional menjalankan bisnis di Indonesia dengan percaya diri.',
+      text: 'Happy membantu eksekutif dan pendiri internasional bekerja di Jakarta dengan percaya diri: kalender, vendor, kunjungan, dan kebiasaan lokal yang jarang dijelaskan.',
       caption: 'Happy Gultom, Pendiri',
       clockLabel: 'Bekerja lintas zona waktu',
     },
@@ -264,12 +276,13 @@ export const id: Messages = {
       statement: 'Indonesia menghargai mereka yang datang',
       statementAccent: 'dengan persiapan, kesabaran, dan jaringan yang baik.',
       paragraphs: [
-        'Indonesia adalah salah satu pasar paling menjanjikan di Asia Tenggara. Indonesia juga tempat di mana hubungan, bahasa, dan detail lokal menentukan seberapa cepat sesuatu bergerak.',
-        'Work With Happy adalah jembatan antara Eropa dan Asia Tenggara. Kami memberi profesional internasional satu orang tepercaya di Jakarta — yang memahami cara kerja Anda dan cara kerja Indonesia.',
+        'Jika Anda baru di Jakarta, hal kecil bisa memakan waktu lebih lama dari seharusnya. Vendor tiba-tiba diam. “Ya” ternyata berarti “mungkin”. Tidak ada yang memberi tahu harus bertanya kepada siapa.',
+        'Anda tidak harus memahami semuanya sendirian. Happy adalah satu orang yang bisa diandalkan di Jakarta, yang memahami cara kerja Anda dan cara kerja Indonesia, dan bisa Anda tanyai tentang keduanya.',
       ],
+      link: 'Cara kerja dukungan lokal di Jakarta',
       pillars: [
         { title: 'Bahasa', text: 'Bahasa Indonesia asli, bahasa Inggris fasih. Tidak ada yang hilang di antaranya.' },
-        { title: 'Waktu', text: 'Jakarta bekerja saat Eropa tidur. Pagi Anda dimulai dengan kemajuan.' },
+        { title: 'Waktu', text: 'Jakarta memulai hari lebih awal dari Eropa, dan berbagi jam kerja dengan Singapura dan Australia.' },
         { title: 'Budaya', text: 'Etika dan hubungan lokal, ditangani dengan cermat.' },
       ],
     },
@@ -286,7 +299,7 @@ export const id: Messages = {
       items: [
         { title: 'Keahlian berbasis Indonesia', text: 'Hadir di Jakarta, dengan pengetahuan langsung tentang cara bisnis lokal berjalan.' },
         { title: 'Komunikasi dua bahasa', text: 'Bahasa Inggris yang jelas untuk Anda, bahasa Indonesia yang alami untuk mitra, vendor, dan tim Anda.' },
-        { title: 'Jam Eropa & Asia', text: 'Pekerjaan berjalan semalaman, dengan waktu bersama untuk panggilan di pagi hari Anda.' },
+        { title: 'Jam kerja yang cocok', text: 'Pekerjaan berjalan sebelum Eropa bangun, dan di hari yang sama untuk Singapura dan Australia.' },
         { title: 'Kefasihan budaya', text: 'Hierarki, nada, dan waktu ditangani dengan benar — agar kepercayaan tumbuh lebih cepat.' },
         { title: 'Dukungan pribadi & bertanggung jawab', text: 'Anda bekerja langsung dengan Happy. Tanpa call center, tanpa serah terima anonim.' },
       ],
@@ -316,8 +329,8 @@ export const id: Messages = {
       lede: 'Panduan yang jelas dan berbasis pengalaman tentang operasional, masuk pasar, budaya, dan bahasa. Artikel ditulis dalam bahasa Inggris.',
     },
     final: {
-      title: 'Mari buat berbisnis',
-      titleAccent: 'di Indonesia lebih mudah.',
+      title: 'Mari buat Jakarta',
+      titleAccent: 'lebih mudah.',
       text: 'Panggilan singkat tanpa kewajiban adalah cara terbaik untuk memulai. Ceritakan kebutuhan Anda, dan saya akan menjawab dengan jujur bagaimana saya bisa membantu.',
     },
   },
@@ -327,6 +340,15 @@ export const id: Messages = {
     title: 'Dukungan untuk setiap tahap',
     titleAccent: 'pekerjaan Anda di Indonesia.',
     lede: 'Jalankan operasional, perluas jaringan, dan kuasai bahasanya. Tiga layanan fokus, diberikan secara pribadi dari Jakarta.',
+    seo: {
+      title: 'Layanan untuk Eksekutif di Indonesia',
+      description:
+        'Asisten eksekutif, dukungan lokal Jakarta, masuk pasar B2B, dan les Bahasa Indonesia bisnis, diberikan langsung oleh Happy Gultom di Jakarta.',
+    },
+    jakarta: {
+      title: 'Lebih membutuhkan seseorang di lapangan?',
+      text: 'Urusan vendor, kunjungan, dan kebutuhan praktis sehari-hari di Jakarta termasuk dalam dukungan eksekutif. Lihat seperti apa praktiknya.',
+    },
     process: {
       eyebrow: 'Cara memulai',
       title: 'Awal yang jelas,',
@@ -344,6 +366,58 @@ export const id: Messages = {
   },
 
   services: { va, b2b, bahasa },
+
+  jakarta: {
+    nav: 'Dukungan Lokal Jakarta',
+    navDesc: 'Vendor, kunjungan & bantuan praktis',
+    eyebrow: 'Dukungan lokal Jakarta',
+    title: 'Seseorang di Jakarta',
+    titleAccent: 'yang bisa Anda tanya.',
+    lede: 'Dukungan lokal untuk eksekutif asing, pendiri, dan pelaku perjalanan bisnis. Happy mengurus vendor, menyiapkan kunjungan Anda, dan menjelaskan cara kerja di sini dengan jelas.',
+    audience: ['Pendiri asing', 'Direktur regional', 'Eksekutif yang pindah ke Jakarta', 'Pelaku perjalanan bisnis'],
+    linkFromVa: 'Selengkapnya tentang dukungan lokal di Jakarta',
+    situations: {
+      title: 'Saat Jakarta terasa rumit',
+      lede: 'Mungkin beberapa di antaranya terasa akrab.',
+      items: [
+        { when: 'Vendor berhenti membalas email Anda.', then: 'Happy menindaklanjuti dalam bahasa Indonesia, lewat saluran yang benar-benar dipakai vendor, lalu memberi tahu Anda posisinya dengan jelas.' },
+        { when: 'Anda tiba hari Senin dengan empat rapat di berbagai penjuru kota.', then: 'Hotel, sopir, dan tempat rapat diatur mengikuti jadwal Anda, dengan memperhitungkan lalu lintas Jakarta. Anda menerima rencana untuk setiap hari.' },
+        { when: 'Anda punya tiga penawaran dan tidak tahu mana yang wajar.', then: 'Anda menerima perbandingannya dalam satu halaman berbahasa Inggris, beserta pertanyaan yang perlu diajukan sebelum memilih.' },
+        { when: 'Seseorang sudah bilang ya, tetapi tidak ada yang berjalan.', then: 'Happy dapat membantu Anda memahami jawabannya, dan menyarankan cara yang sopan untuk mencari tahu keadaan sebenarnya.' },
+      ],
+    },
+    scope: {
+      title: 'Yang bisa Happy lakukan untuk Anda di Jakarta',
+      items: [
+        'Menghubungi, memberi arahan, dan menindaklanjuti vendor Jakarta dalam bahasa Indonesia',
+        'Mengumpulkan penawaran dan membandingkannya dalam bahasa Inggris',
+        'Merencanakan kunjungan: tiket, hotel, sopir, tempat rapat, dan jadwal harian',
+        'Mencari pemasok, tempat, dan layanan lokal',
+        'Menjelaskan kebiasaan, sapaan, dan etika bisnis setempat',
+      ],
+    },
+    limits: {
+      title: 'Yang membutuhkan spesialis',
+      text: 'Nasihat hukum, pajak, imigrasi, dan visa tidak termasuk dalam layanan ini. Pertanyaan tersebut sebaiknya dijawab oleh profesional berlisensi.',
+    },
+    booking: {
+      title: 'Dipesan sebagai bagian dari dukungan eksekutif',
+      text: 'Dukungan lokal memakai jam dan paket yang sama dengan layanan asisten eksekutif. Mulai dengan Paket Uji Coba, dan gunakan untuk satu kunjungan atau satu vendor yang sulit.',
+      link: 'Lihat layanan asisten eksekutif',
+    },
+    faqTitle: 'Sebelum Anda menghubungi',
+    faq: [
+      { q: 'Apakah saya harus tinggal di Jakarta?', a: 'Tidak. Dukungan lokal cocok baik jika Anda tinggal di sini, sering berkunjung, maupun mengurus semuanya dari luar negeri.' },
+      { q: 'Bisakah Anda membantu saya pindah ke Jakarta?', a: 'Happy dapat membantu riset, vendor, dan pertanyaan praktis seputar kepindahan Anda. Visa, izin kerja, dan pengiriman barang membutuhkan perusahaan spesialis.' },
+      { q: 'Bisakah saya juga menyerahkan email dan kalender?', a: 'Bisa. Layanan dan orangnya sama, jadi jam Anda dapat dipakai untuk keduanya.' },
+    ],
+    closing: { title: 'Mari buat Jakarta', accent: 'lebih mudah.', text: 'Ceritakan apa yang ingin Anda selesaikan. Saya akan menjawab dengan jujur apakah saya bisa membantu.' },
+    seo: {
+      title: 'Dukungan Lokal Jakarta untuk Eksekutif',
+      description:
+        'Asisten lokal tepercaya di Jakarta untuk eksekutif asing dan pelaku perjalanan bisnis: vendor, kunjungan, penawaran, dan jawaban yang jelas.',
+    },
+  },
 
   vaMorning: {
     eyebrow: 'Seperti apa hasilnya',
@@ -397,7 +471,7 @@ export const id: Messages = {
       { q: 'Apakah hanya untuk Indonesia?', a: 'Tidak. Strukturnya cocok untuk outreach B2B apa pun, dibentuk dari pengalaman di pasar Indonesia dan Asia Tenggara.' },
     ],
     seo: {
-      title: 'B2B Outreach Template Vault — Playbook & Pelacak Pipeline',
+      title: 'B2B Outreach Template Vault',
       description:
         'Sistem outreach B2B yang dapat diedit: playbook Word tujuh modul, empat aset visual animasi, dan pelacak pipeline Excel empat tab.',
     },
@@ -410,7 +484,7 @@ export const id: Messages = {
     lede: 'Panduan praktis untuk pendiri, eksekutif, dan tim masuk pasar. Panduan baru sedang disiapkan dalam bahasa Inggris — masing-masing terhubung ke layanan yang menerapkannya.',
     all: 'Semua topik',
     seo: {
-      title: 'Wawasan — Berbisnis di Indonesia',
+      title: 'Panduan Berbisnis di Indonesia',
       description:
         'Panduan praktis tentang operasional, masuk pasar, etika bisnis, dan Bahasa Indonesia untuk profesional internasional yang bekerja dengan Indonesia.',
     },
@@ -427,6 +501,7 @@ export const id: Messages = {
 
   notes: {
     va: { title: 'Yang Anda bagikan tetap aman bersama saya.', text: 'Email, berkas, dan kontak Anda tetap rahasia. Jika Anda memerlukan NDA, kita tanda tangani sebelum pekerjaan dimulai.' },
+    jakarta: { title: 'Tidak ada pertanyaan yang terlalu kecil.', text: 'Jika ada yang membingungkan di sini, tanyakan saja. Biasanya sederhana setelah dijelaskan.' },
     b2b: { title: 'Anda selalu tahu perkembangannya.', text: 'Ruang lingkup, harga, dan laporan yang jelas. Tanpa kejutan.' },
     bahasa: { title: 'Kita mulai dari keseharian Anda.', text: 'Peran, rapat, dan tujuan Anda. Setiap pelajaran saya susun dari sana.' },
     contact: { title: 'Pesan Anda langsung ke saya.', text: 'Anda bekerja langsung dengan saya. Tanpa call center, tanpa dioper ke orang lain.' },
@@ -445,6 +520,7 @@ export const id: Messages = {
         'Selama 13 tahun, saya bekerja di bagian penjualan hotel bintang lima. Tamu saya termasuk delegasi pemerintah dan kedutaan — orang-orang yang memperhatikan setiap detail dan tidak menoleransi keterlambatan.',
         'Pekerjaan itu mengajari saya apa yang dibutuhkan profesional internasional saat datang ke Indonesia: seseorang yang memahami standar mereka, berbicara dalam bahasa mereka, dan tahu bagaimana segala sesuatu benar-benar berjalan di sini.',
         'Work With Happy membawa pengalaman itu kepada pendiri, eksekutif, dan tim yang bekerja dengan Indonesia — melalui dukungan eksekutif, masuk pasar, dan pelatihan bahasa.',
+        'Negara baru memunculkan banyak pertanyaan kecil: harus menghubungi siapa, memakai apa, apa arti diam itu. Anda juga bisa menanyakannya kepada saya.',
       ],
     },
     facts: {
@@ -468,9 +544,9 @@ export const id: Messages = {
       ],
     },
     seo: {
-      title: 'Tentang Happy Gultom — Pendiri Work With Happy',
+      title: 'Tentang Happy Gultom',
       description:
-        'Happy Gultom berpengalaman 13 tahun di penjualan hotel bintang lima. Kini ia membantu profesional internasional berbisnis di Indonesia dari Jakarta.',
+        'Kenali Happy Gultom, pendiri Work With Happy: kisahnya, cara kerjanya, dan apa yang dapat diharapkan eksekutif internasional darinya di Jakarta.',
     },
   },
 
@@ -506,7 +582,7 @@ export const id: Messages = {
       from: 'Dari',
     },
     seo: {
-      title: 'Hubungi Happy Gultom — Work With Happy',
+      title: 'Hubungi Happy di Jakarta',
       description:
         'Jadwalkan panggilan, panggilan masuk pasar, atau sesi uji coba Bahasa Indonesia. Balasan dalam 24 jam, dari Jakarta.',
     },

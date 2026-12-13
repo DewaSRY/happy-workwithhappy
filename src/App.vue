@@ -2,6 +2,7 @@
 import SiteHeader from './components/layout/SiteHeader.vue'
 import SiteFooter from './components/layout/SiteFooter.vue'
 import PriceDialog from './components/sections/PriceDialog.vue'
+import { ogImage } from './data/site'
 import { useI18n } from './i18n'
 import { headFor } from './seo'
 
@@ -20,15 +21,18 @@ useHead(() => ({
     { property: 'og:type', content: pageHead.value.type === 'article' ? 'article' : 'website' },
     { property: 'og:title', content: pageHead.value.title },
     { property: 'og:description', content: pageHead.value.description },
-    { property: 'og:url', content: `${pageHead.value.origin}${pageHead.value.path}` },
+    ...(pageHead.value.canonical ? [{ property: 'og:url', content: pageHead.value.canonical }] : []),
     { property: 'og:image', content: pageHead.value.image },
+    { property: 'og:image:width', content: ogImage.width },
+    { property: 'og:image:height', content: ogImage.height },
+    { property: 'og:image:alt', content: ogImage.alt },
     { property: 'og:locale', content: locale.value === 'id' ? 'id_ID' : 'en_US' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: pageHead.value.title },
     { name: 'twitter:description', content: pageHead.value.description },
     { name: 'twitter:image', content: pageHead.value.image },
   ],
-  link: [{ rel: 'canonical', href: `${pageHead.value.origin}${pageHead.value.path}` }],
+  link: pageHead.value.canonical ? [{ rel: 'canonical', href: pageHead.value.canonical }] : [],
   script: pageHead.value.jsonLd.map((value) => ({
     type: 'application/ld+json',
     textContent: JSON.stringify(value).replace(/</g, '\\u003c'),

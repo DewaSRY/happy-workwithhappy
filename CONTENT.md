@@ -109,6 +109,12 @@ Check:
 
 Do not make metadata claims that are absent from the visible page. Do not add testimonials, ratings or organization details to structured data unless they are real and supported.
 
+The keyword map, article briefs and launch checklist live in `docs/SEO.md`.
+
+- Unpublished articles are promoted nowhere except the Insights page. Publishing one adds it to the homepage, service pages and sitemap, and makes the Insights page indexable.
+- Give every article a `seoTitle` of about 40 characters. Set `dateModified` only after a real change.
+- `server/middleware/canonical-url.ts` redirects www, trailing slashes and capital letters. When a public URL changes, add its 301 there.
+
 ## New page checklist
 
 1. Add the file-based route in `src/pages`.

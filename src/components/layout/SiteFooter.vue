@@ -21,6 +21,7 @@ const year = new Date().getFullYear()
         <nav class="col" :aria-label="t.nav.services">
           <h2 class="label">{{ t.nav.services }}</h2>
           <NuxtLink :to="routes.va">{{ t.services.va.nav }}</NuxtLink>
+          <NuxtLink :to="routes.jakarta">{{ t.jakarta.nav }}</NuxtLink>
           <NuxtLink :to="routes.b2b">{{ t.services.b2b.nav }}</NuxtLink>
           <NuxtLink :to="routes.bahasa">{{ t.services.bahasa.nav }}</NuxtLink>
         </nav>

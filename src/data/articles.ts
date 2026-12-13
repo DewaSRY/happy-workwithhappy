@@ -9,6 +9,8 @@ import type { ServiceKey } from './site'
 export type Article = {
   slug: string
   title: string
+  /** Shorter title for search results, where about 40 characters fit before the brand name. */
+  seoTitle: string
   description: string
   category: 'Operations' | 'Market Entry' | 'Culture & Language' | 'Sales'
   /** The commercial page this article supports. */
@@ -18,12 +20,14 @@ export type Article = {
   body?: string[]
   published: boolean
   datePublished?: string
+  dateModified?: string
 }
 
 export const articles: Article[] = [
   {
     slug: 'executive-virtual-assistant-jakarta-vs-local-office',
     title: 'Hiring an Executive Virtual Assistant in Jakarta vs. Opening a Local Office',
+    seoTitle: 'Jakarta Executive Assistant or Local Office?',
     description:
       'When does a Jakarta-based executive assistant give you enough local presence, and when do you really need an office? A practical comparison for foreign founders.',
     category: 'Operations',
@@ -39,6 +43,7 @@ export const articles: Article[] = [
   {
     slug: 'indonesian-business-etiquette-foreign-ceos',
     title: 'Indonesian Business Etiquette for Foreign CEOs & Market-Entry Teams',
+    seoTitle: 'Indonesian Business Etiquette for Executives',
     description:
       'Greetings, hierarchy, meetings, follow-ups and saying "no" politely: the etiquette that shapes first impressions in Indonesian business.',
     category: 'Culture & Language',
@@ -54,6 +59,7 @@ export const articles: Article[] = [
   {
     slug: 'hospitality-tech-enter-bali-jakarta-hotel-markets',
     title: 'How Foreign Hospitality Tech Brands Can Enter Bali & Jakarta Hotel Markets',
+    seoTitle: 'Selling Hotel Tech in Bali and Jakarta',
     description:
       'Who decides, how hotel groups buy, and how to get your first meetings with properties in Bali and Jakarta.',
     category: 'Market Entry',
@@ -69,6 +75,7 @@ export const articles: Article[] = [
   {
     slug: 'practical-bahasa-indonesia-expat-directors-first-30-days',
     title: 'Practical Bahasa Indonesia for Expat Directors: First 30 Days in Jakarta',
+    seoTitle: 'Bahasa Indonesia for Expats: First 30 Days',
     description:
       'The phrases, polite forms and daily situations that matter most in your first month leading a team in Jakarta.',
     category: 'Culture & Language',
@@ -84,6 +91,7 @@ export const articles: Article[] = [
   {
     slug: 'jakarta-b2b-sales-partner-before-country-manager',
     title: 'Why Foreign Companies Use a Jakarta B2B Sales Partner Before Hiring Country Managers',
+    seoTitle: 'Sales Partner or Country Manager?',
     description:
       'Test demand, learn the market and build first relationships before you commit to a full-time country manager.',
     category: 'Sales',
@@ -99,6 +107,7 @@ export const articles: Article[] = [
   {
     slug: 'executive-travel-ground-support-checklist-jakarta',
     title: 'Executive Travel & Ground Support Checklist for CEOs Visiting Jakarta',
+    seoTitle: 'Jakarta Business Trip Checklist for CEOs',
     description:
       'Airport arrival, drivers, traffic, meeting venues and back-up plans: a checklist for a smooth executive visit to Jakarta.',
     category: 'Operations',
@@ -114,6 +123,7 @@ export const articles: Article[] = [
   {
     slug: 'cost-full-time-jakarta-bd-hire-vs-fractional-b2b-partner',
     title: 'Cost Comparison: Full-Time Jakarta BD Hire vs. Fractional B2B Partner',
+    seoTitle: 'Jakarta BD Hire vs. Fractional Partner Cost',
     description:
       'Salary, benefits, recruitment time and management effort compared with a fractional business-development partner.',
     category: 'Sales',
@@ -129,6 +139,7 @@ export const articles: Article[] = [
   {
     slug: 'mistakes-foreign-executives-negotiating-indonesian-distributors',
     title: 'Top Mistakes Foreign Executives Make When Negotiating With Indonesian Distributors',
+    seoTitle: 'Negotiating With Indonesian Distributors',
     description:
       'Common mistakes in tone, timing, exclusivity and follow-up, and what to do instead when working with Indonesian distributors.',
     category: 'Sales',
@@ -147,6 +158,7 @@ export function findArticle(slug: string) {
   return articles.find((a) => a.slug === slug)
 }
 
-export function articlesFor(related: Article['related']) {
-  return articles.filter((a) => a.related === related)
+/** Only finished articles are promoted on other pages, indexed and listed in the sitemap. */
+export function publishedArticles(related?: Article['related']) {
+  return articles.filter((a) => a.published && (!related || a.related === related))
 }

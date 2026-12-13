@@ -10,6 +10,7 @@ import PriceButton from '../ui/PriceButton.vue'
 
 const props = defineProps<{ service: ServiceKey; headingLevel?: 'h2' | 'h3' }>()
 const { t } = useI18n()
+const subLevel = computed(() => (props.headingLevel === 'h2' ? 'h3' : 'h4'))
 const s = computed(() => t.value.services[props.service])
 </script>
 
@@ -26,15 +27,15 @@ const s = computed(() => t.value.services[props.service])
 
     <div class="pillar-body">
       <div>
-        <h4 class="label sub">{{ t.common.problem }}</h4>
+        <component :is="subLevel" class="label sub">{{ t.common.problem }}</component>
         <p>{{ s.problems[0] }}</p>
       </div>
       <div>
-        <h4 class="label sub">{{ t.common.outcome }}</h4>
+        <component :is="subLevel" class="label sub">{{ t.common.outcome }}</component>
         <p>{{ s.outcome }}</p>
       </div>
       <div>
-        <h4 class="label sub">{{ t.common.included }}</h4>
+        <component :is="subLevel" class="label sub">{{ t.common.included }}</component>
         <ul class="check-list">
           <li v-for="item in s.cardScope" :key="item"><AppIcon name="check" /> <span>{{ item }}</span></li>
         </ul>

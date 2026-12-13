@@ -62,16 +62,17 @@ export const aboutPhotos = {
   original: '/happy-immage/happy-image-happy-look-front.jpeg',
 }
 
-/** Homepage hero background. AVIF first, JPEG fallback. */
+/** Homepage hero background, built by scripts/build-hero.mjs. Phones get a portrait crop. */
 export const heroBackground = {
-  avif: '/brand/brand_discussion.avif',
+  portrait: '/brand/hero-portrait-900.avif',
+  avif: '/brand/hero-1600.avif 1600w, /brand/hero-2400.avif 2400w',
   jpg: '/brand/brand_discussion-1600.jpg',
-  width: 3270,
-  height: 2180,
+  width: 1600,
+  height: 1066,
 }
 
 /** Used for link previews (Open Graph / social cards). */
-export const ogImage = '/brand/og-card.jpg'
+export const ogImage = { src: '/brand/og-card.jpg', width: 1200, height: 630, alt: 'A card signed by Happy: Your trusted partner for doing business in Indonesia.' }
 
 export type ServiceKey = 'va' | 'b2b' | 'bahasa'
 
@@ -81,6 +82,7 @@ export const routes = {
   va: '/services/executive-virtual-assistant',
   b2b: '/services/b2b-sales-market-entry',
   bahasa: '/services/bahasa-indonesia-tutoring',
+  jakarta: '/services/jakarta-local-support',
   insights: '/resources/insights',
   vault: '/resources/b2b-template-vault',
   about: '/about',
@@ -91,19 +93,4 @@ export const serviceIntent: Record<ServiceKey, Intent> = {
   va: 'discovery',
   b2b: 'marketEntry',
   bahasa: 'language',
-}
-
-/** Machine-readable prices, used by structured data. Display copy lives in i18n. */
-export const offers = {
-  va: [
-    { name: 'Trial Pack — 10 hours', price: 300 },
-    { name: 'Starter — 20 hours per month', price: 550 },
-    { name: 'Growth — 40 hours per month', price: 1050 },
-  ],
-  b2b: [] as { name: string; price: number }[],
-  bahasa: [
-    { name: 'Weekday session, per hour', price: 10 },
-    { name: 'Weekend session, per hour', price: 20 },
-  ],
-  vault: { price: 29, referencePrice: 49 },
 }

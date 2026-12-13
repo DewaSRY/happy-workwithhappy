@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import type { ServiceKey } from '../data/site'
+import { routes, type ServiceKey } from '../data/site'
 import { vReveal } from '../directives/reveal'
 import { useI18n } from '../i18n'
+import AppIcon from '../components/ui/AppIcon.vue'
 import CtaButton from '../components/ui/CtaButton.vue'
 import SectionHeading from '../components/ui/SectionHeading.vue'
 import PageHero from '../components/sections/PageHero.vue'
@@ -25,11 +26,18 @@ const pillars: ServiceKey[] = ['va', 'b2b', 'bahasa']
     <div class="container pillars">
       <ServicePillar v-for="key in pillars" :key="key" :service="key" heading-level="h2" />
     </div>
+    <div v-reveal class="container jakarta">
+      <div>
+        <h2 class="h3">{{ t.servicesPage.jakarta.title }}</h2>
+        <p class="muted">{{ t.servicesPage.jakarta.text }}</p>
+      </div>
+      <NuxtLink :to="routes.jakarta" class="link-arrow">{{ t.jakarta.nav }} <AppIcon name="arrow-right" /></NuxtLink>
+    </div>
   </section>
 
-  <section class="section">
+  <section class="section" aria-labelledby="process-title">
     <div class="container">
-      <SectionHeading :eyebrow="t.servicesPage.process.eyebrow" :title="t.servicesPage.process.title" :accent="t.servicesPage.process.titleAccent" />
+      <SectionHeading id="process-title" :eyebrow="t.servicesPage.process.eyebrow" :title="t.servicesPage.process.title" :accent="t.servicesPage.process.titleAccent" />
       <ol class="steps">
         <li v-for="(step, i) in t.servicesPage.process.steps" :key="step.title" v-reveal="i * 90">
           <span class="num">0{{ i + 1 }}</span>
@@ -69,6 +77,8 @@ const pillars: ServiceKey[] = ['va', 'b2b', 'bahasa']
   background: var(--white);
   border: 1px solid var(--line);
 }
+.jakarta { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap; margin-top: var(--space-5); }
+.jakarta > div { display: grid; gap: 0.6rem; max-width: 40rem; }
 .unsure > div { display: grid; gap: 0.6rem; max-width: 40rem; }
 @media (max-width: 48rem) { .steps { grid-template-columns: 1fr; } }
 </style>

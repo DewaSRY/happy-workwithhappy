@@ -1,7 +1,7 @@
 # Work With Happy — Brand Guidelines
 
 ## Positioning
-**Your trusted Indonesian partner for doing business in Indonesia.**
+**Your trusted assistant and local partner in Indonesia.**
 Work With Happy bridges Europe and Southeast Asia with executive operations support, B2B market-entry work and Bahasa Indonesia coaching, delivered personally by founder Happy Gultom from Jakarta.
 
 **Promise:** Helping international professionals and businesses navigate Indonesia with confidence, clarity and cultural understanding.
@@ -9,7 +9,7 @@ Work With Happy bridges Europe and Southeast Asia with executive operations supp
 **Creative line:** Black and white for authority. Coffee for warmth. Typography for sophistication. Happy for human connection.
 
 ## Audience
-European professionals, 35–60: founders and CEOs, regional directors, export and commercial leaders, expansion managers, hospitality-tech companies, relocating executives, international B2B sales teams. They value competence, discretion, reliability and clear communication.
+International executives aged 30 and above, mainly from Europe, Australia and Singapore: founders and CEOs, regional directors, export and commercial leaders, expansion managers, hospitality-tech companies, relocating executives, international B2B sales teams. They value competence, discretion, reliability and clear communication.
 
 ## Personality
 Professional but approachable · warm but serious · premium but not intimidating · international but culturally connected · human, not corporate.
@@ -57,7 +57,9 @@ Avoid:
 | 03 | Bahasa Indonesia Tutoring | Weekday from $10/h · Weekend from $20/h · paid 3 days in advance | Book a Trial Language Session |
 | — | B2B Outreach Template Vault | $29 launch (reference $49) | Download Instant Bundle |
 
-**Showing prices:** never print an amount on a page, in page copy or in a meta description. Visitors ask for it with a button ("Show me the price", or "See how pricing works" for quoted work), and the answer leads to a conversation with Happy. Never animate an invented amount for quoted work.
+**Showing prices:** never print an amount on a page, in page copy, in a meta description or in structured data. Visitors ask for it with a button ("Show me the price", or "See how pricing works" for quoted work), and the answer leads to a conversation with Happy. Never animate an invented amount for quoted work.
+
+**Jakarta Local Support** (`/services/jakarta-local-support`) is not a fourth offer. It presents the on-the-ground side of offer 01, with the same packages and prices. It never includes legal, tax, immigration or visa advice.
 
 Upsells: Trial Pack → monthly retainer · B2B → Template Vault · Tutoring → Corporate Expat Onboarding Bundle · Vault → complimentary 15-minute review.
 

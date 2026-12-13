@@ -6,13 +6,15 @@ Nuxt 4 + Vue 3 + TypeScript, rendered with SSR on Cloudflare Pages.
 
 - [Brand guidelines](BRAND.md) — positioning, audience, voice, offers and CTA intent
 - [Design system](DESIGN.md) — tokens, layout, components, motion and accessibility
+- [SEO strategy](docs/SEO.md) — keyword map, article briefs and launch checklist
 - [Content and publishing guide](CONTENT.md) — bilingual content, media, articles and SEO
 
 ## Commands
 - `npm run dev` — local dev server
 - `npm run build` — type-check and build the Nitro Cloudflare Pages SSR artifact in `dist/`
 - `npm run preview` — serve the Cloudflare Pages build locally with Wrangler
-- `npm run deploy` — upload `dist/` to Cloudflare Pages
+- `npm run deploy` — build, then upload `dist/` to Cloudflare Pages
+- `npm run hero` — rebuild the homepage hero sizes after replacing the original photo
 - `npm run icons` — re-bundle the Lucide icons used in `src/`
 
 ## Where things live

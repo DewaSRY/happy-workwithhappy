@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { articles, findArticle } from '../data/articles'
+import { findArticle, publishedArticles } from '../data/articles'
 import { routes, serviceIntent, whatsappLink } from '../data/site'
 import { useI18n } from '../i18n'
 import AppIcon from '../components/ui/AppIcon.vue'
@@ -12,9 +12,11 @@ const props = defineProps<{ slug: string }>()
 const { t } = useI18n()
 
 const article = computed(() => findArticle(props.slug))
-const more = computed(() => articles.filter((a) => a.slug !== props.slug && a.related === article.value?.related).concat(
-  articles.filter((a) => a.slug !== props.slug && a.related !== article.value?.related),
-).slice(0, 3))
+const more = computed(() => {
+  const others = publishedArticles().filter((a) => a.slug !== props.slug)
+  const sameTopic = others.filter((a) => a.related === article.value?.related)
+  return [...sameTopic, ...others.filter((a) => !sameTopic.includes(a))].slice(0, 3)
+})
 
 /** The commercial page this article supports, with its matching CTA. */
 const related = computed(() => {
@@ -84,7 +86,7 @@ const askLink = computed(() =>
       </aside>
     </div>
 
-    <section class="section section--white more" aria-labelledby="more-title">
+    <section v-if="more.length" class="section section--white more" aria-labelledby="more-title">
       <div class="container">
         <h2 id="more-title" class="h2">{{ t.article.more }}</h2>
         <div class="grid">
